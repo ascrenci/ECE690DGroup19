@@ -196,6 +196,9 @@ _module("datasets", load_dataset=lambda *_a, **_k: FakeDataset([]))
 
 # coremltools: records what convert() asks for; models "predict" via callables set by the test.
 saved = []
+converts = []  # kwargs of each ct.convert call
+opt_calls = []  # (function name, config) of each ct.optimize.coreml pass
+weight_names = []  # what the fake get_weights_metadata reports
 
 
 class _MLModel:
@@ -211,12 +214,39 @@ class _MLModel:
     predictor = staticmethod(lambda path, feed: {})
 
 
+def _fake_convert(*_a, **kw):
+    converts.append(kw)
+    return _MLModel()
+
+
+def _cfg(name):
+    return lambda **k: SimpleNamespace(cls=name, **k)
+
+
+def _optimize(name):
+    def run(mlmodel, config):
+        opt_calls.append((name, config))
+        return mlmodel
+
+    return run
+
+
 _module(
     "coremltools",
-    convert=lambda *_a, **_k: _MLModel(),
+    convert=_fake_convert,
     TensorType=lambda *a, **k: SimpleNamespace(args=a, kwargs=k),
-    target=SimpleNamespace(iOS17="iOS17"),
-    precision=SimpleNamespace(FLOAT32="fp32"),
+    target=SimpleNamespace(iOS17="iOS17", iOS18="iOS18"),
+    precision=SimpleNamespace(FLOAT32="fp32", FLOAT16="fp16"),
+    optimize=SimpleNamespace(
+        coreml=SimpleNamespace(
+            get_weights_metadata=lambda _m: list(weight_names),
+            OpLinearQuantizerConfig=_cfg("linear"),
+            OpPalettizerConfig=_cfg("palettize"),
+            OptimizationConfig=lambda **k: SimpleNamespace(**k),
+            linear_quantize_weights=_optimize("linear"),
+            palettize_weights=_optimize("palettize"),
+        )
+    ),
     ComputeUnit=SimpleNamespace(CPU_ONLY="cpu"),
     models=SimpleNamespace(MLModel=_MLModel),
 )
@@ -230,4 +260,7 @@ def tok():
 @pytest.fixture
 def coreml():
     saved.clear()
+    converts.clear()
+    opt_calls.clear()
+    weight_names.clear()
     yield sys.modules["coremltools"], saved

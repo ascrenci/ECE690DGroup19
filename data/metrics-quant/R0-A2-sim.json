@@ -1,0 +1,90 @@
+{
+  "params": {
+    "total": 76961152,
+    "embeddings": 32899072,
+    "layers": 44062080,
+    "prunable": 44040192
+  },
+  "size_mb": {
+    "fp32": 307.844608,
+    "fp16": 153.922304
+  },
+  "eval": {
+    "exact_match": 0.5482,
+    "char_similarity": 0.9641148763258881,
+    "loss": 0.11775511047146026,
+    "rows": 5000
+  },
+  "latency_ms": {
+    "cpu": 711.2772541724459,
+    "cuda": 146.94238582758553
+  },
+  "spec": {
+    "ffn": {
+      "encoder": [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "decoder": [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ]
+    },
+    "heads": {
+      "encoder": 6,
+      "decoder": 6
+    },
+    "vocab": 32128
+  },
+  "id": "R0-A2-sim",
+  "checkpoint": "R0",
+  "config": "A2",
+  "quant": {
+    "body": {
+      "kind": "linear",
+      "bits": 8,
+      "granularity": "per_block",
+      "block_size": 32
+    },
+    "embed": {
+      "kind": "linear",
+      "bits": 8,
+      "granularity": "per_block",
+      "block_size": 32
+    },
+    "lm_head": {
+      "kind": "linear",
+      "bits": 8,
+      "granularity": "per_block",
+      "block_size": 32
+    }
+  },
+  "calibrated": false,
+  "mode": "sim",
+  "bits": {
+    "body_bpw": 9.0,
+    "total_bytes": 86644224.0,
+    "coreml_total_bytes": 105149952.0,
+    "by_group": {
+      "embed": 18505728.0,
+      "attn": 21233664.0,
+      "None": 87552.0,
+      "ffn": 28311552.0,
+      "lm_head": 18505728.0
+    },
+    "mlpackage_bytes": null
+  },
+  "calibration": null
+}

@@ -35,3 +35,15 @@ jobs:
       - uses: actions/checkout@v4
       # NotesKit is plain Swift, so it tests on Linux (the runner has no simulator for the app's iOS target).
       - run: scripts/swift-coverage.sh
+
+  quant:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install torch==2.4.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r quant/requirements-test.txt
+      - run: pytest
+        working-directory: quant
