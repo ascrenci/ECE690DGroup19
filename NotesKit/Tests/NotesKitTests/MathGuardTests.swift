@@ -27,8 +27,10 @@ final class MathGuardTests: XCTestCase {
         let bad = [
             ("let's get started", "let's get $\\mathcal { C } _ { i } =\\mathcal { C } _ { i } ^ { i }$ ."),
             ("any questions", "any $\\mathcal { Q } _ { i } =\\mathcal { Q } _ { i }$ ,"),
-            ("today we're going to talk about eigenvalues", "today we're going to talk about $\\mathbf { eigenvalues }$ ."),
-            ("we'll see why when we look at the hessian matrix", "we'll see $\\mathcal { Y }$ when we look at the hessian matrix"),
+            ("today we're going to talk about eigenvalues",
+             "today we're going to talk about $\\mathbf { eigenvalues }$ ."),
+            ("we'll see why when we look at the hessian matrix",
+             "we'll see $\\mathcal { Y }$ when we look at the hessian matrix"),
             ("okay so today we're going to talk about eigenvalues",
              "$\\mathcal { G } _ { \\text { g } }$ so today we're going to talk about eigenvalues")
         ]
@@ -39,7 +41,8 @@ final class MathGuardTests: XCTestCase {
 
     func testRejectsBrokenLatexAndChangedWords() {
         let bad = [
-            ("so this is really important, it will be on the exam", "so this is really important , it will be on the exam$ ."),
+            ("so this is really important, it will be on the exam",
+             "so this is really important , it will be on the exam$ ."),
             ("let me write that down. any questions?", "let me write that down . any questions} }"),
             ("x plus y", "${x$"),
             ("x plus y", "$}x{$"),

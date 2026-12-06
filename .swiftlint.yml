@@ -1,7 +1,9 @@
 included:
   - HelloWorld
+  - NotesKit
 
 excluded:
   - build
+  - NotesKit/.build
   - dist
   - Payload

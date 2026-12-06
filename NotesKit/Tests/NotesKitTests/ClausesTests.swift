@@ -14,8 +14,9 @@ final class ClausesTests: XCTestCase {
 
     func testSplitsBetweenEquations() {
         XCTAssertEqual(
-            Clauses.split("if f of x equals x cubed then f prime of x equals three x squared and f double prime is six x.")
-                .map(\.text),
+            Clauses.split(
+                "if f of x equals x cubed then f prime of x equals three x squared and f double prime is six x."
+            ).map(\.text),
             ["if f of x equals x cubed", "then f prime of x equals three x squared", "and f double prime is six x"]
         )
         XCTAssertEqual(Clauses.split("then x is one.").map(\.text), ["then x is one"])
