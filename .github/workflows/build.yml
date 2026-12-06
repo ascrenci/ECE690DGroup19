@@ -6,6 +6,8 @@ on:
 
 env:
   T5_RELEASE: t5-math-v3
+  # Weight-only quant config from quant/configs.py (A4: int8 embeddings, int4 body; no accuracy loss in the R0 sim)
+  T5_QUANT: A4
 
 jobs:
   build:
@@ -26,7 +28,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: HelloWorld/Models
-          key: t5-coreml-${{ env.T5_RELEASE }}-${{ hashFiles('model/convert_t5.py', 'model/latex_chars.py', 'model/requirements.txt') }}
+          key: t5-coreml-${{ env.T5_RELEASE }}-${{ env.T5_QUANT }}-${{ hashFiles('model/convert_t5.py', 'model/latex_chars.py', 'model/requirements.txt', 'quant/configs.py', 'quant/fakequant.py') }}
 
       - name: Convert T5 to Core ML
         if: steps.t5-cache.outputs.cache-hit != 'true'
@@ -37,7 +39,7 @@ jobs:
           # Fine-tuned checkpoint is a release asset (too big for git); bump T5_RELEASE to use a new one.
           gh release download "$T5_RELEASE" --pattern "*.zip" --dir model/checkpoint-zip
           unzip -q model/checkpoint-zip/*.zip -d model/checkpoint
-          python model/convert_t5.py --model model/checkpoint --out HelloWorld/Models
+          python model/convert_t5.py --model model/checkpoint --out HelloWorld/Models --quant "$T5_QUANT"
 
       - name: Install XcodeGen
         run: brew install xcodegen
