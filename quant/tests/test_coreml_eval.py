@@ -153,7 +153,7 @@ def test_record_fp32_reference_and_single_row():
     rows = [{"spoken": "s", "latex": "x"}]
     rec = coreml_eval.record(variant_id="R1-fp32-coreml1", checkpoint="R1", config="none", preds=["x"], rows=rows,
                              sentence_times=[0.5], step_times=[0.25], mlpackage_bytes=1)
-    assert rec["quant"] is None and rec["eval"]["exact_match"] == 1 and rec["latency_ms"]["cpu"] == 500
+    assert rec["config"] == "fp32" and rec["quant"] is None and rec["eval"]["exact_match"] == 1 and rec["latency_ms"]["cpu"] == 500
 
 
 def test_run_single_row_keeps_its_timing(tmp_path, tok, monkeypatch):

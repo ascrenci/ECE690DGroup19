@@ -1,4 +1,3 @@
-import importlib.util
 import json
 import runpy
 import sys
@@ -6,11 +5,9 @@ from pathlib import Path
 
 import pytest
 
-# pruning/report.py shadows the plain name on the pythonpath, so load ours by path
-SRC = Path(__file__).resolve().parent.parent / "report.py"
-spec = importlib.util.spec_from_file_location("quant_report", SRC)
-report = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(report)
+import compare as report
+
+SRC = Path(report.__file__)
 
 
 def rec(ckpt, cfg, mode, exact, pkg=None, cal=False):
@@ -26,6 +23,9 @@ def mdir(tmp_path):
     for r in [rec("R1", "A3", "sim", 0.80), rec("R1", "fp32", "sim", 0.90), rec("R1", "B1", "sim", 0.85, cal=True),
               rec("R1", "A1", "coreml1000", 0.70, pkg=3e6), rec("R0", "A1", "sim", 0.5), rec("R1", "ZZ", "sim", 0.1),
               rec("R1", "fp32", "coreml1000", 0.75)]:
+        if r["mode"] == "coreml1000":  # coreml_eval has no torch model: no bpw, total bytes or loss
+            r["bits"].update(body_bpw=None, total_bytes=None)
+            r["eval"]["loss"] = None
         (d / f"{r['id']}.json").write_text(json.dumps(r))
     (d / "audit.json").write_text(json.dumps({"groups": {}}))
     return d
@@ -38,6 +38,8 @@ def test_order_and_reference(mdir):
     by = {r[0]: r for r in table}
     assert by["R1-A3-sim"][8] == "-10.0 pt"  # vs sim fp32, not the coreml row
     assert by["R1-A1-coreml1000"][8] == "-5.0 pt" and by["R1-A1-coreml1000"][6] == "3.0"
+    assert by["R1-A1-coreml1000"][4:6] == ["n/a", "n/a"] and by["R1-A1-coreml1000"][10] == "n/a"
+    assert by["R1-A3-sim"][4:6] == ["4.50", "2.0"] and by["R1-A3-sim"][10] == "0.500"
     assert by["R0-A1-sim"][8] == "n/a" and by["R0-A1-sim"][6] == "n/a"
     assert by["R1-B1-sim"][3] == "yes" and by["R1-A3-sim"][3] == "no"
 
@@ -51,6 +53,6 @@ def test_main(mdir, tmp_path, capsys):
 
 
 def test_script_entry(mdir, tmp_path, monkeypatch):
-    monkeypatch.setattr(sys, "argv", ["report.py", "--metrics", str(mdir), "--out", str(tmp_path)])
+    monkeypatch.setattr(sys, "argv", ["compare.py", "--metrics", str(mdir), "--out", str(tmp_path)])
     runpy.run_path(str(SRC), run_name="__main__")
     assert (tmp_path / "comparison-quant.md").exists()

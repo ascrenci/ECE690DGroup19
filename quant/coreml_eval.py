@@ -103,7 +103,7 @@ def run(models, rows):
 
 def record(*, variant_id, checkpoint, config, preds, rows, sentence_times, step_times, mlpackage_bytes):
     return {
-        "id": variant_id, "checkpoint": checkpoint, "config": config,
+        "id": variant_id, "checkpoint": checkpoint, "config": "fp32" if config == "none" else config,
         "quant": CONFIGS[config] if config != "none" else None, "calibrated": False,
         "mode": f"coreml{len(rows)}",
         "eval": {**score(preds, rows), "loss": None, "rows": len(rows)},

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Quantization comparison table: data/metrics-quant/*.json -> data/comparison-quant.{md,csv} (audit.json skipped)."""
+"""Quantization comparison table (python quant/compare.py): data/metrics-quant/*.json -> data/comparison-quant.{md,csv} (audit.json skipped)."""
 import argparse
 import csv
 import io
@@ -19,6 +19,10 @@ def load(metrics_dir):
                   key=lambda r: (r["checkpoint"], r["mode"], rank.get(r["config"], len(ORDER)), r["id"]))
 
 
+def fmt(value, spec):
+    return "n/a" if value is None else format(value, spec)
+
+
 def rows(records):
     ref = {(r["checkpoint"], r["mode"]): r["eval"]["exact_match"] for r in records if r["config"] == "fp32"}
     out = []
@@ -28,9 +32,10 @@ def rows(records):
         pkg = b["mlpackage_bytes"]
         out.append([
             r["id"], r["checkpoint"], r["config"], "yes" if r["calibrated"] else "no",
-            f"{b['body_bpw']:.2f}", f"{b['total_bytes'] / 1e6:.1f}", "n/a" if pkg is None else f"{pkg / 1e6:.1f}",
+            fmt(b["body_bpw"], ".2f"), fmt(b["total_bytes"] and b["total_bytes"] / 1e6, ".1f"),
+            fmt(pkg and pkg / 1e6, ".1f"),
             f"{100 * exact:.1f}%", "n/a" if base is None else f"{100 * (exact - base):+.1f} pt",
-            f"{r['eval']['char_similarity']:.3f}", f"{r['eval']['loss']:.3f}", f"{r['latency_ms']['cpu']:.0f}", r["mode"],
+            f"{r['eval']['char_similarity']:.3f}", fmt(r["eval"]["loss"], ".3f"), f"{r['latency_ms']['cpu']:.0f}", r["mode"],
         ])
     return out
 
