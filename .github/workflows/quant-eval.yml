@@ -1,0 +1,76 @@
+name: Quant eval (Core ML)
+
+# Converts a release checkpoint with the chosen quant config, greedy-decodes the first 1000 eval rows through
+# Core ML on the macOS runner CPU, and uploads data/metrics-quant/*.json. Nothing is pushed: download and commit it.
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Release tag holding the checkpoint zip
+        default: t5-math-v3
+      checkpoint_id:
+        description: Label for the checkpoint (R0 = unpruned, R1 = pruned)
+        type: choice
+        options: [R1, R0]
+      config:
+        description: Quant config (none = fp32 reference, A0 = fp16 conversion)
+        type: choice
+        options: [none, A0, A1, A2, A3, A4, A5]
+      # TODO: gptq_artifact (name of an uploaded B-variant checkpoint) once WP6 defines how GPTQ output is stored.
+
+env:
+  # TODO-VERIFY: must be the prepare_data.py args used for data/metrics-v3. Only eval.jsonl (the first 1000 kept rows)
+  # is used, and it does not depend on --train-rows, so a small value keeps the prep short.
+  PREPARE_ARGS: "--train-rows 1000"
+
+jobs:
+  eval:
+    runs-on: macos-15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # requirements-train.txt adds datasets/pyarrow to requirements.txt (same torch pin); TODO-VERIFY it installs on macOS.
+      - run: pip install -r model/requirements-train.txt coremltools==8.1
+
+      - name: Cache eval rows
+        id: data-cache
+        uses: actions/cache@v4
+        with:
+          path: model/data
+          key: eval-rows-${{ env.PREPARE_ARGS }}-${{ hashFiles('model/prepare_data.py', 'model/latex_chars.py') }}
+
+      - name: Prepare eval rows
+        if: steps.data-cache.outputs.cache-hit != 'true'
+        run: python model/prepare_data.py $PREPARE_ARGS
+
+      - name: Download checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ inputs.release }}
+        run: |
+          gh release download "$RELEASE" --pattern "*.zip" --dir model/checkpoint-zip
+          unzip -q model/checkpoint-zip/*.zip -d model/checkpoint
+
+      - name: Convert and evaluate
+        env:
+          CONFIG: ${{ inputs.config }}
+          CHECKPOINT_ID: ${{ inputs.checkpoint_id }}
+        run: |
+          case "$CONFIG" in
+            none) FLAGS=""; VARIANT=fp32 ;;
+            A0) FLAGS="--precision fp16"; VARIANT=A0 ;;
+            *) FLAGS="--quant $CONFIG"; VARIANT="$CONFIG" ;;
+          esac
+          python model/convert_t5.py --model model/checkpoint --out build/coreml $FLAGS
+          python quant/coreml_eval.py --models build/coreml --data model/data --rows 1000 \
+            --id "$CHECKPOINT_ID-$VARIANT-coreml1000" --checkpoint-id "$CHECKPOINT_ID" --config "$CONFIG"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metrics-quant-${{ inputs.checkpoint_id }}-${{ inputs.config }}
+          path: data/metrics-quant/*.json
