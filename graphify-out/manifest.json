@@ -6,21 +6,21 @@
     "semantic_hash": ""
   },
   ".github/workflows/test.yml": {
-    "mtime": 1796587060.4239068,
-    "seen": 1796587064.0065405,
-    "ast_hash": "db16afeb9b34a05b0915e56d0194afa9",
+    "mtime": 1796587124.3444426,
+    "seen": 1796587129.6510623,
+    "ast_hash": "36a6f23a97b7818d6cbe9226e9e59df9",
     "semantic_hash": ""
   },
   ".swiftlint.yml": {
-    "mtime": 1796587060.4239068,
-    "seen": 1796587064.006547,
-    "ast_hash": "dbc339dc6bcd9777d70edee58f16d896",
+    "mtime": 1796587124.3446562,
+    "seen": 1796587129.6510704,
+    "ast_hash": "da8848cf84f149952942badba25bad1f",
     "semantic_hash": ""
   },
   "HelloWorld/ContentView.swift": {
-    "mtime": 1796587060.4242523,
-    "seen": 1796587064.0065503,
-    "ast_hash": "38d93d4d6c9503924cc316fbdd0c10aa",
+    "mtime": 1796587124.3450325,
+    "seen": 1796587129.651075,
+    "ast_hash": "ffb9dd22334d532a26606d23a5efe4d7",
     "semantic_hash": ""
   },
   "HelloWorld/HelloWorldApp.swift": {
@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "HelloWorld/Transcriber.swift": {
-    "mtime": 1796587060.4245162,
-    "seen": 1796587064.0065603,
-    "ast_hash": "6bd308cf6225c61d0374a87d000e1888",
+    "mtime": 1796587124.345203,
+    "seen": 1796587129.6510885,
+    "ast_hash": "7e57d37ebf7f2b956bfa4097fae6e6a8",
     "semantic_hash": ""
   },
   "HelloWorldTests/HelloWorldTests.swift": {
@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "project.yml": {
-    "mtime": 1796587060.4245162,
-    "seen": 1796587064.0066724,
-    "ast_hash": "4c2b19a042fc1998da2341b4244ea260",
+    "mtime": 1796587124.3465192,
+    "seen": 1796587129.6512048,
+    "ast_hash": "36220e59ff7a7d0d05d87db662d70667",
     "semantic_hash": ""
   },
   "scripts/build-and-download.sh": {
@@ -120,9 +120,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1796587060.4242523,
-    "seen": 1796587064.006732,
-    "ast_hash": "ef9e781cb1df81c4bb97927e473dfa69",
+    "mtime": 1796587124.365565,
+    "seen": 1796587129.6512833,
+    "ast_hash": "a9a41269591612e64fc0237abb86eabb",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -411,6 +411,78 @@
     "mtime": 1794236364.727631,
     "seen": 1796586574.7907262,
     "ast_hash": "2b649ef16492487145b13c480e39dacf",
+    "semantic_hash": ""
+  },
+  "NotesKit/Package.swift": {
+    "mtime": 1796587124.3452954,
+    "seen": 1796587129.6510954,
+    "ast_hash": "028a348126b42dd405d92aaaea1bc774",
+    "semantic_hash": ""
+  },
+  "NotesKit/Sources/NotesKit/Clauses.swift": {
+    "mtime": 1796587124.3453836,
+    "seen": 1796587129.651099,
+    "ast_hash": "6a54dc70d6c11e175836b630bdae1ce8",
+    "semantic_hash": ""
+  },
+  "NotesKit/Sources/NotesKit/Converter.swift": {
+    "mtime": 1796587124.3455412,
+    "seen": 1796587129.6511016,
+    "ast_hash": "beb30507ca626ad17b97a88a7ba2a39c",
+    "semantic_hash": ""
+  },
+  "NotesKit/Sources/NotesKit/MathDetector.swift": {
+    "mtime": 1796587124.3455412,
+    "seen": 1796587129.6511042,
+    "ast_hash": "8805e1a0cd660f87d0bb905ba718a46d",
+    "semantic_hash": ""
+  },
+  "NotesKit/Sources/NotesKit/MathGuard.swift": {
+    "mtime": 1796587124.3455412,
+    "seen": 1796587129.651107,
+    "ast_hash": "9f2dfffe04c3e889106f7c54843802b8",
+    "semantic_hash": ""
+  },
+  "NotesKit/Sources/NotesKit/Notes.swift": {
+    "mtime": 1796587124.3455412,
+    "seen": 1796587129.65111,
+    "ast_hash": "d00b090f7d03f20fe91f5ddf41cd819c",
+    "semantic_hash": ""
+  },
+  "NotesKit/Tests/NotesKitTests/ClausesTests.swift": {
+    "mtime": 1796587124.345968,
+    "seen": 1796587129.651112,
+    "ast_hash": "ee3d6c3bd21acdbaf8069797b4b99666",
+    "semantic_hash": ""
+  },
+  "NotesKit/Tests/NotesKitTests/ConverterTests.swift": {
+    "mtime": 1796587124.3460944,
+    "seen": 1796587129.6511145,
+    "ast_hash": "aa76a7ad6a10418887bdcd36a166f8d2",
+    "semantic_hash": ""
+  },
+  "NotesKit/Tests/NotesKitTests/MathDetectorTests.swift": {
+    "mtime": 1796587124.3460944,
+    "seen": 1796587129.6511168,
+    "ast_hash": "9460846eabfee4f81473ff8a49acd40d",
+    "semantic_hash": ""
+  },
+  "NotesKit/Tests/NotesKitTests/MathGuardTests.swift": {
+    "mtime": 1796587124.3460944,
+    "seen": 1796587129.6511195,
+    "ast_hash": "e85f4fd0c96b58e6102d7cf9170c78d8",
+    "semantic_hash": ""
+  },
+  "NotesKit/Tests/NotesKitTests/NotesTests.swift": {
+    "mtime": 1796587124.3460944,
+    "seen": 1796587129.6511219,
+    "ast_hash": "f903ff3e97988702ae11cc869302533a",
+    "semantic_hash": ""
+  },
+  "scripts/swift-coverage.sh": {
+    "mtime": 1796587124.346608,
+    "seen": 1796587129.6512675,
+    "ast_hash": "4acaee2c46779cbb552575e2faf46981",
     "semantic_hash": ""
   }
 }
