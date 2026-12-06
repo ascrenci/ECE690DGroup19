@@ -1,0 +1,56 @@
+import importlib.util
+import json
+import runpy
+import sys
+from pathlib import Path
+
+import pytest
+
+# pruning/report.py shadows the plain name on the pythonpath, so load ours by path
+SRC = Path(__file__).resolve().parent.parent / "report.py"
+spec = importlib.util.spec_from_file_location("quant_report", SRC)
+report = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(report)
+
+
+def rec(ckpt, cfg, mode, exact, pkg=None, cal=False):
+    return {"id": f"{ckpt}-{cfg}-{mode}", "checkpoint": ckpt, "config": cfg, "mode": mode, "calibrated": cal,
+            "eval": {"exact_match": exact, "char_similarity": 0.9, "loss": 0.5}, "latency_ms": {"cpu": 12.0},
+            "bits": {"body_bpw": 4.5, "total_bytes": 2e6, "mlpackage_bytes": pkg}}
+
+
+@pytest.fixture
+def mdir(tmp_path):
+    d = tmp_path / "m"
+    d.mkdir()
+    for r in [rec("R1", "A3", "sim", 0.80), rec("R1", "fp32", "sim", 0.90), rec("R1", "B1", "sim", 0.85, cal=True),
+              rec("R1", "A1", "coreml1000", 0.70, pkg=3e6), rec("R0", "A1", "sim", 0.5), rec("R1", "ZZ", "sim", 0.1),
+              rec("R1", "fp32", "coreml1000", 0.75)]:
+        (d / f"{r['id']}.json").write_text(json.dumps(r))
+    (d / "audit.json").write_text(json.dumps({"groups": {}}))
+    return d
+
+
+def test_order_and_reference(mdir):
+    table = report.rows(report.load(mdir))
+    assert [r[0] for r in table] == ["R0-A1-sim", "R1-fp32-coreml1000", "R1-A1-coreml1000", "R1-fp32-sim", "R1-A3-sim",
+                                     "R1-B1-sim", "R1-ZZ-sim"]
+    by = {r[0]: r for r in table}
+    assert by["R1-A3-sim"][8] == "-10.0 pt"  # vs sim fp32, not the coreml row
+    assert by["R1-A1-coreml1000"][8] == "-5.0 pt" and by["R1-A1-coreml1000"][6] == "3.0"
+    assert by["R0-A1-sim"][8] == "n/a" and by["R0-A1-sim"][6] == "n/a"
+    assert by["R1-B1-sim"][3] == "yes" and by["R1-A3-sim"][3] == "no"
+
+
+def test_main(mdir, tmp_path, capsys):
+    report.main(["--metrics", str(mdir), "--out", str(tmp_path)])
+    md = (tmp_path / "comparison-quant.md").read_text()
+    assert md.startswith("| id | checkpoint | method") and "R1-A3-sim" in md
+    assert (tmp_path / "comparison-quant.csv").read_text().splitlines()[0].startswith("id,checkpoint,method")
+    assert "R1-A3-sim" in capsys.readouterr().out
+
+
+def test_script_entry(mdir, tmp_path, monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["report.py", "--metrics", str(mdir), "--out", str(tmp_path)])
+    runpy.run_path(str(SRC), run_name="__main__")
+    assert (tmp_path / "comparison-quant.md").exists()
