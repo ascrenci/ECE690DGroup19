@@ -1,0 +1,3 @@
+This directory contains code ported from SamsungLabs/NanoQuant (commit a9e0a430881ff80d83b622c3129e330dc33c04f5),
+Copyright 2026 Samsung Electronics Co., Ltd., licensed under the Apache License 2.0 (see LICENSE).
+Changes: trimmed to what T5 uses (no CUDA kernels, no decoder-only wrappers), CPU/fp32 simulation, T5 adapter added.
