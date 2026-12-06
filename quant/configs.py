@@ -2,7 +2,7 @@
 import re
 
 GROUPS = ("embed", "lm_head", "attn", "ffn")
-WEIGHT_THRESHOLD = 2048  # tensors with fewer elements stay unquantized (coremltools default)
+WEIGHT_THRESHOLD = 2048  # tensors with this many elements or fewer stay unquantized (coremltools: size > threshold)
 
 _EMBED = {"shared.weight", "encoder.embed_tokens.weight", "decoder.embed_tokens.weight"}
 _ATTN = re.compile(r"\.(SelfAttention|EncDecAttention)\.[qkvo]\.weight$")
@@ -56,4 +56,5 @@ def spec_for(cfg, group):
 
 def needs_ios18(cfg):
     specs = (spec_for(cfg, g) for g in GROUPS)
-    return any(s and (s["granularity"] == "per_block" or s["bits"] < 8) for s in specs)
+    # GPTQ output is always per-block constexprs, even where the remaining specs are per_channel
+    return "calibrated" in cfg or any(s and (s["granularity"] == "per_block" or s["bits"] < 8) for s in specs)

@@ -270,6 +270,17 @@ def main():
     print(f"loading {args.model} ...")
     model, tokenizer, model_tokenizer, kept = load(args.model)
     latex_chars.check_tokenizer(tokenizer)  # the LaTeX<->T5 character mapping relies on this vocab
+    quant_id = args.quant
+    marker = Path(args.model) / "gptq.json"
+    if marker.exists():
+        if args.quant:
+            ap.error("GPTQ checkpoint is already quantized: drop --quant")
+        import gptq
+
+        gptq.restore(model, args.model)
+        quant_id = json.loads(marker.read_text())["config"]
+        # attn/ffn carry GPTQ scales (_COREML_ buffers) that ct.convert turns into 4-bit consts; only embed/lm_head left
+        cfg = {**configs.CONFIGS[quant_id], "attn": None, "ffn": None}
 
     tokenizer.save_pretrained(tok_dir)
     model.config.save_pretrained(tok_dir)  # swift-transformers wants config.json next to the tokenizer
@@ -289,7 +300,7 @@ def main():
                 # Pruned vocab: model id i is tokenizer id keptIds[i]. Null when the vocab is unpruned.
                 "keptIds": kept,
                 "precision": args.precision,
-                "quant": args.quant,
+                "quant": quant_id,
             },
             indent=2,
         )

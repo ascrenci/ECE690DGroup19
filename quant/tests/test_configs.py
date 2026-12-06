@@ -55,6 +55,7 @@ def test_needs_ios18():
     assert needs_ios18(CONFIGS["A4"])
     assert needs_ios18(CONFIGS["A5"])
     assert needs_ios18({"body": {"kind": "linear", "bits": 4, "granularity": "per_channel"}})
+    assert needs_ios18({**CONFIGS["B2"], "attn": None, "ffn": None})
 
 
 def test_b3_placeholder_raises():

@@ -278,6 +278,30 @@ def test_main_rejects_non_a_configs(main_with_quant, bad):
         main_with_quant("--quant", bad)
 
 
+@pytest.fixture
+def gptq_ckpt(tmp_path, monkeypatch):
+    ckpt = tmp_path / "ckpt"
+    ckpt.mkdir()
+    (ckpt / "gptq.json").write_text(json.dumps({"config": "B2"}))
+    restored = []
+    monkeypatch.setitem(sys.modules, "gptq", types.SimpleNamespace(restore=lambda m, p: restored.append(p)))
+    return ckpt, restored
+
+
+def test_main_gptq_restores_buffers_and_quantizes_only_embed_and_lm_head(tmp_path, main_with_quant, gptq_ckpt):
+    ckpt, restored = gptq_ckpt
+    seen = main_with_quant("--model", str(ckpt))
+    cfg = {**convert_t5.configs.CONFIGS["B2"], "attn": None, "ffn": None}
+    assert restored == [str(ckpt)]
+    assert seen["convert"] == (tmp_path, "fp32", cfg) and seen["applied"] == (seen["fq"], cfg)
+    assert json.loads((tmp_path / "t5_tokenizer" / "t5_meta.json").read_text())["quant"] == "B2"
+
+
+def test_main_gptq_rejects_quant_flag(main_with_quant, gptq_ckpt):
+    with pytest.raises(SystemExit):
+        main_with_quant("--model", str(gptq_ckpt[0]), "--quant", "A3")
+
+
 def test_runs_as_script(tmp_path, monkeypatch, coreml):
     monkeypatch.setattr(sys, "argv", ["convert_t5.py", "--out", str(tmp_path), "--no-validate"])
     runpy.run_module("convert_t5", run_name="__main__")
