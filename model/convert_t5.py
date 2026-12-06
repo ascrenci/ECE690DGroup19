@@ -69,7 +69,12 @@ def quantize(mlmodel, cfg):
     import coremltools as ct
 
     opt = ct.optimize.coreml
-    for kind, specs in optimization_plan(cfg, opt.get_weights_metadata(mlmodel)):
+    names = list(opt.get_weights_metadata(mlmodel))
+    # lm_head lives only in the decoder package; any other unmatched group means the const names changed
+    missing = {g for g in configs.GROUPS if g != "lm_head" and configs.spec_for(cfg, g)} - {coreml_group(n) for n in names}
+    if missing:
+        raise ValueError(f"no Core ML weights matched {sorted(missing)}: check coreml_group against {names[:5]}")
+    for kind, specs in optimization_plan(cfg, names):
         if kind == "linear":
             make = lambda s: opt.OpLinearQuantizerConfig(  # noqa: E731
                 mode="linear_symmetric", dtype=f"int{s['bits']}", granularity=s["granularity"],

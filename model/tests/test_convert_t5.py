@@ -47,6 +47,7 @@ def test_convert_fp16(tmp_path, coreml):
 
 @pytest.mark.parametrize("cid, target", [("A1", "iOS17"), ("A2", "iOS18"), ("A5", "iOS18"), ("A3", "iOS18")])
 def test_convert_target_follows_the_config(tmp_path, coreml, cid, target):
+    weight_names[:] = NAMES
     convert_t5.convert(FakeModel(d_model=D), 3, 5, tmp_path, "fp32", convert_t5.configs.CONFIGS[cid])
     assert {k["minimum_deployment_target"] for k in converts} == {target}
 
@@ -105,6 +106,12 @@ def test_convert_int4_per_block(tmp_path, coreml):
     convert_t5.convert(FakeModel(d_model=D), 3, 5, tmp_path, "fp32", convert_t5.configs.CONFIGS["A3"])
     c = opt_calls[0][1].op_name_configs[NAMES[3]]
     assert (c.dtype, c.granularity, c.block_size) == ("int4", "per_block", 32)
+
+
+def test_convert_fails_when_a_quantized_group_matches_no_const(tmp_path, coreml):
+    weight_names[:] = NAMES[:5]  # no FFN consts
+    with pytest.raises(ValueError, match="ffn"):
+        convert_t5.convert(FakeModel(d_model=D), 3, 5, tmp_path, "fp32", convert_t5.configs.CONFIGS["A4"])
 
 
 def make_predictor(coreml, peak, tokens):
