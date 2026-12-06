@@ -43,8 +43,8 @@ def collect_stats(model, samples, linears):
     state = {}
     handles = []
     for n, m in linears.items():
-        stats["i_norm"][n] = torch.zeros(m.in_features)
-        stats["o_norm"][n] = torch.zeros(m.out_features)
+        stats["i_norm"][n] = torch.zeros(m.in_features, device=m.weight.device)
+        stats["o_norm"][n] = torch.zeros(m.out_features, device=m.weight.device)
         state[(n, "i_norm")] = state[(n, "o_norm")] = None
         handles.append(m.register_forward_hook(partial(_online_hook, name=n, stats=stats, state=state, is_forward=True)))
         handles.append(

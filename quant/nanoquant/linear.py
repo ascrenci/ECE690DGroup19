@@ -51,6 +51,6 @@ class NanoQuantLinear(nn.Module):
     @torch.no_grad()
     def dense(self):
         """The reconstructed (out, in) weight as an nn.Linear (call after finalize())."""
-        lin = nn.Linear(self.in_features, self.out_features, bias=False)
+        lin = nn.Linear(self.in_features, self.out_features, bias=False, device=self.U.device)
         lin.weight.copy_((self.U @ self.V) * self.scale_post.view(-1, 1) * self.scale_pre)
         return lin

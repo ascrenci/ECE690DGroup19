@@ -134,9 +134,12 @@ def test_decoder_stream_gets_encoder_output(model, samples):
     FAST,
     {**FAST, "tune_nonfact": False, "tune_fact": False, "tune_model": False},
 ])
-def test_quantize_end_to_end(model, tok, samples, cfg):
+def test_quantize_end_to_end(model, tok, samples, cfg, capsys):
     before = {n: p.clone() for n, p in model.named_parameters()}
     q, ranks = nqt5.quantize(model, samples, 1.0, cfg)
+    log = capsys.readouterr().out
+    assert "encoder block 1/" in log and "decoder block 1/" in log
+    assert ("distilling scales" in log) == cfg.get("tune_model", True)
     targets = set(nqt5.target_linears(model))
     assert set(ranks) == targets
     for n, p in model.named_parameters():  # input model untouched
@@ -162,6 +165,14 @@ def test_block_tuning_lowers_loss(model, samples):
     assert last < first
 
 
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="needs a GPU")
+def test_quantize_on_cuda(model, samples):
+    model.to("cuda")
+    samples = [(enc.to("cuda"), labels.to("cuda")) for enc, labels in samples]
+    q, _ = nqt5.quantize(model, samples, 1.0, FAST)
+    assert all(p.is_cuda for p in q.parameters())
+
+
 def test_run_main(monkeypatch, tmp_path, model, tok, rows, capsys):
     data = tmp_path / "data"
     data.mkdir()
@@ -182,6 +193,7 @@ def test_run_main(monkeypatch, tmp_path, model, tok, rows, capsys):
                     "--fact-epochs", "1", "--admm-outer-iters", "2", "--kd-epochs", "1"])
     assert rec["id"] == "R1-C2-nanoquant-sim" and seen["mode"] == "nanoquant-sim" and seen["calibrated"]
     assert seen["n_eval"] == 3 and rec["calibration"]["samples"] == 2
+    assert "evaluating on 3 rows" in capsys.readouterr().out
     assert json.loads((out / "R1-C2-nanoquant-sim.json").read_text())["bits"]["body_bpw"] > 0
     run.main(["--checkpoint", "ck", "--checkpoint-id", "R1", "--target-bpw", "1.3", "--calib", "c.json",
               "--data", str(data), "--out", str(out), "--num-calib", "1", "--nonfact-epochs", "1",

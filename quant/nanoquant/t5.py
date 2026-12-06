@@ -8,6 +8,7 @@ Block target = the full-precision block's output on the full-precision stream; t
 the already-quantized previous blocks. Then KL on the decoder logits tunes the scales.
 """
 import copy
+import time
 
 import torch
 import torch.nn as nn
@@ -67,6 +68,10 @@ def _quantize_block(block, prefix, inputs, targets, kwargs, stats, bpw, cfg):
     return ranks
 
 
+def _progress(msg):
+    print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
+
+
 def quantize(fp_model, samples, bpw, cfg=None):
     """NanoQuant-quantize a copy of `fp_model`; returns (dense fp32 model with reconstructed weights, ranks).
     `samples` are (encoded inputs, labels) pairs; `ranks` maps full linear name -> rank."""
@@ -80,6 +85,7 @@ def quantize(fp_model, samples, bpw, cfg=None):
         fp_blocks, q_blocks = getattr(fp_model, stack).block, getattr(model, stack).block
         stream = [h for h, _ in cache[fp_blocks[0]]]
         for i, (fb, qb) in enumerate(zip(fp_blocks, q_blocks)):
+            _progress(f"{stack} block {i + 1}/{len(fp_blocks)}")
             kwargs = [k for _, k in cache[fb]]
             with torch.no_grad():
                 targets = [fb(h, **k)[0] for h, k in cache[fb]]
@@ -87,6 +93,7 @@ def quantize(fp_model, samples, bpw, cfg=None):
             with torch.no_grad():
                 stream = [qb(h, **k)[0] for h, k in zip(stream, kwargs)]
     if cfg["tune_model"]:
+        _progress("distilling scales")
         recon.kd_tune_scales(model, samples, teacher_logits, cfg)
     for parent in list(model.modules()):
         for child_name, child in list(parent.named_children()):

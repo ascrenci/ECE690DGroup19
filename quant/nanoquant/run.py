@@ -12,6 +12,8 @@ import argparse
 import sys
 from pathlib import Path
 
+import torch
+
 REPO = Path(__file__).resolve().parents[2]
 for _d in ("model", "pruning"):  # convert_t5 / metrics / pruning run live outside quant/
     sys.path.insert(0, str(REPO / _d))
@@ -21,7 +23,7 @@ import metrics  # noqa: E402
 from run import load_eval, read_rows  # noqa: E402  (pruning/run.py)
 
 from . import bits  # noqa: E402
-from .t5 import quantize  # noqa: E402
+from .t5 import _progress, quantize  # noqa: E402
 
 BPW = {"C1": 2.0, "C2": 1.0, "C3": 0.8, "C4": 0.55}
 
@@ -45,9 +47,12 @@ def main(argv=None):
     import calib  # noqa: E402  (WP3)
     import evaluate  # noqa: E402  (WP5)
 
+    device = "cuda" if torch.cuda.is_available() else "cpu"
     model, _, tok, _ = convert_t5.load(args.checkpoint)
+    model.to(device)
     rows = calib.load(args.calib, read_rows(args.data / "train.jsonl"))[:args.num_calib]
-    samples = [next(metrics.batches(tok, [r], batch_size=1)) for r in rows]
+    samples = [(enc.to(device), labels.to(device)) for enc, labels in
+               (next(metrics.batches(tok, [r], batch_size=1)) for r in rows)]
     cfg = {
         "nonfact_epochs": args.nonfact_epochs, "fact_epochs": args.fact_epochs,
         "admm_outer_iters": args.admm_outer_iters, "model_kd_epochs": args.kd_epochs,
@@ -56,8 +61,10 @@ def main(argv=None):
 
     cfg_id = next((k for k, v in BPW.items() if v == args.target_bpw), f"C-{args.target_bpw}")
     summary = bits.summary(model, ranks, args.embed_bits)
+    eval_rows = load_eval(args.data)
+    _progress(f"evaluating on {len(eval_rows)} rows")
     record = evaluate.record(
-        qmodel, tok, load_eval(args.data), variant_id=f"{args.checkpoint_id}-{cfg_id}-nanoquant-sim",
+        qmodel, tok, eval_rows, variant_id=f"{args.checkpoint_id}-{cfg_id}-nanoquant-sim",
         checkpoint=args.checkpoint_id, cfg_id=cfg_id, calibrated=True, mode="nanoquant-sim",
         extra={"bits": summary, "calibration": {"file": args.calib, "samples": len(samples)},
                "nanoquant": {"target_bpw": args.target_bpw, **cfg, "ranks": ranks}})  # yapf: disable
