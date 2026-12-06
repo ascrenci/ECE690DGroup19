@@ -28,3 +28,10 @@ jobs:
       # Own suite: model/tests fakes torch, pruning/tests uses real CPU torch. Same 100% gate.
       - run: pytest
         working-directory: pruning
+
+  swift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # NotesKit is plain Swift, so it tests on Linux (the runner has no simulator for the app's iOS target).
+      - run: scripts/swift-coverage.sh
