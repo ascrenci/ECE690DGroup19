@@ -1,0 +1,74 @@
+{
+  "params": {
+    "total": 76961152,
+    "embeddings": 32899072,
+    "layers": 44062080,
+    "prunable": 44040192
+  },
+  "size_mb": {
+    "fp32": 307.844608,
+    "fp16": 153.922304
+  },
+  "eval": {
+    "exact_match": 0.5478,
+    "char_similarity": 0.9641010961550465,
+    "loss": 0.11775108934676999,
+    "rows": 5000
+  },
+  "latency_ms": {
+    "cpu": 2908.0701843103243,
+    "cuda": 390.15062958620894
+  },
+  "spec": {
+    "ffn": {
+      "encoder": [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "decoder": [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ]
+    },
+    "heads": {
+      "encoder": 6,
+      "decoder": 6
+    },
+    "vocab": 32128
+  },
+  "id": "R0-A0-sim",
+  "checkpoint": "R0",
+  "config": "A0",
+  "quant": {
+    "precision": "fp16"
+  },
+  "calibrated": false,
+  "mode": "sim",
+  "bits": {
+    "body_bpw": 16.0,
+    "total_bytes": 153922304.0,
+    "coreml_total_bytes": 186821376.0,
+    "by_group": {
+      "embed": 32899072.0,
+      "attn": 37748736.0,
+      "None": 43776.0,
+      "ffn": 50331648.0,
+      "lm_head": 32899072.0
+    },
+    "mlpackage_bytes": null
+  },
+  "calibration": null,
+  "note": "PyTorch fp16 sim"
+}

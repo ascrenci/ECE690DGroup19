@@ -1,0 +1,2084 @@
+{
+  "R0": {
+    "checkpoint": "final",
+    "torch": {
+      "by_group": {
+        "embed": {
+          "fp32_bytes": 65798144,
+          "fp16_bytes": 32899072
+        },
+        "attn": {
+          "fp32_bytes": 75497472,
+          "fp16_bytes": 37748736
+        },
+        "other": {
+          "fp32_bytes": 87552,
+          "fp16_bytes": 43776
+        },
+        "ffn": {
+          "fp32_bytes": 100663296,
+          "fp16_bytes": 50331648
+        },
+        "lm_head": {
+          "fp32_bytes": 65798144,
+          "fp16_bytes": 32899072
+        }
+      },
+      "tensors": [
+        {
+          "name": "shared.weight",
+          "shape": [
+            32128,
+            512
+          ],
+          "dtype": "float32",
+          "group": "embed",
+          "fp32_bytes": 65798144,
+          "fp16_bytes": 32899072
+        },
+        {
+          "name": "encoder.block.0.layer.0.SelfAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.0.layer.0.SelfAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.0.layer.0.SelfAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.0.layer.0.SelfAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.0.layer.0.SelfAttention.relative_attention_bias.weight",
+          "shape": [
+            32,
+            6
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 768,
+          "fp16_bytes": 384
+        },
+        {
+          "name": "encoder.block.0.layer.0.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "encoder.block.0.layer.1.DenseReluDense.wi_0.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.0.layer.1.DenseReluDense.wi_1.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.0.layer.1.DenseReluDense.wo.weight",
+          "shape": [
+            512,
+            1024
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.0.layer.1.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "encoder.block.1.layer.0.SelfAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.1.layer.0.SelfAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.1.layer.0.SelfAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.1.layer.0.SelfAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.1.layer.0.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "encoder.block.1.layer.1.DenseReluDense.wi_0.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.1.layer.1.DenseReluDense.wi_1.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.1.layer.1.DenseReluDense.wo.weight",
+          "shape": [
+            512,
+            1024
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.1.layer.1.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "encoder.block.2.layer.0.SelfAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.2.layer.0.SelfAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.2.layer.0.SelfAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.2.layer.0.SelfAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.2.layer.0.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "encoder.block.2.layer.1.DenseReluDense.wi_0.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.2.layer.1.DenseReluDense.wi_1.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.2.layer.1.DenseReluDense.wo.weight",
+          "shape": [
+            512,
+            1024
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.2.layer.1.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "encoder.block.3.layer.0.SelfAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.3.layer.0.SelfAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.3.layer.0.SelfAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.3.layer.0.SelfAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.3.layer.0.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "encoder.block.3.layer.1.DenseReluDense.wi_0.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.3.layer.1.DenseReluDense.wi_1.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.3.layer.1.DenseReluDense.wo.weight",
+          "shape": [
+            512,
+            1024
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.3.layer.1.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "encoder.block.4.layer.0.SelfAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.4.layer.0.SelfAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.4.layer.0.SelfAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.4.layer.0.SelfAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.4.layer.0.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "encoder.block.4.layer.1.DenseReluDense.wi_0.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.4.layer.1.DenseReluDense.wi_1.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.4.layer.1.DenseReluDense.wo.weight",
+          "shape": [
+            512,
+            1024
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.4.layer.1.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "encoder.block.5.layer.0.SelfAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.5.layer.0.SelfAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.5.layer.0.SelfAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.5.layer.0.SelfAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.5.layer.0.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "encoder.block.5.layer.1.DenseReluDense.wi_0.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.5.layer.1.DenseReluDense.wi_1.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.5.layer.1.DenseReluDense.wo.weight",
+          "shape": [
+            512,
+            1024
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.5.layer.1.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "encoder.block.6.layer.0.SelfAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.6.layer.0.SelfAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.6.layer.0.SelfAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.6.layer.0.SelfAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.6.layer.0.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "encoder.block.6.layer.1.DenseReluDense.wi_0.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.6.layer.1.DenseReluDense.wi_1.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.6.layer.1.DenseReluDense.wo.weight",
+          "shape": [
+            512,
+            1024
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.6.layer.1.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "encoder.block.7.layer.0.SelfAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.7.layer.0.SelfAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.7.layer.0.SelfAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.7.layer.0.SelfAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "encoder.block.7.layer.0.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "encoder.block.7.layer.1.DenseReluDense.wi_0.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.7.layer.1.DenseReluDense.wi_1.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.7.layer.1.DenseReluDense.wo.weight",
+          "shape": [
+            512,
+            1024
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "encoder.block.7.layer.1.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "encoder.final_layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.0.layer.0.SelfAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.0.layer.0.SelfAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.0.layer.0.SelfAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.0.layer.0.SelfAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.0.layer.0.SelfAttention.relative_attention_bias.weight",
+          "shape": [
+            32,
+            6
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 768,
+          "fp16_bytes": 384
+        },
+        {
+          "name": "decoder.block.0.layer.0.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.0.layer.1.EncDecAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.0.layer.1.EncDecAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.0.layer.1.EncDecAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.0.layer.1.EncDecAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.0.layer.1.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.0.layer.2.DenseReluDense.wi_0.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.0.layer.2.DenseReluDense.wi_1.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.0.layer.2.DenseReluDense.wo.weight",
+          "shape": [
+            512,
+            1024
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.0.layer.2.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.1.layer.0.SelfAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.1.layer.0.SelfAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.1.layer.0.SelfAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.1.layer.0.SelfAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.1.layer.0.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.1.layer.1.EncDecAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.1.layer.1.EncDecAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.1.layer.1.EncDecAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.1.layer.1.EncDecAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.1.layer.1.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.1.layer.2.DenseReluDense.wi_0.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.1.layer.2.DenseReluDense.wi_1.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.1.layer.2.DenseReluDense.wo.weight",
+          "shape": [
+            512,
+            1024
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.1.layer.2.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.2.layer.0.SelfAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.2.layer.0.SelfAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.2.layer.0.SelfAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.2.layer.0.SelfAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.2.layer.0.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.2.layer.1.EncDecAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.2.layer.1.EncDecAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.2.layer.1.EncDecAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.2.layer.1.EncDecAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.2.layer.1.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.2.layer.2.DenseReluDense.wi_0.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.2.layer.2.DenseReluDense.wi_1.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.2.layer.2.DenseReluDense.wo.weight",
+          "shape": [
+            512,
+            1024
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.2.layer.2.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.3.layer.0.SelfAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.3.layer.0.SelfAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.3.layer.0.SelfAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.3.layer.0.SelfAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.3.layer.0.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.3.layer.1.EncDecAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.3.layer.1.EncDecAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.3.layer.1.EncDecAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.3.layer.1.EncDecAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.3.layer.1.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.3.layer.2.DenseReluDense.wi_0.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.3.layer.2.DenseReluDense.wi_1.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.3.layer.2.DenseReluDense.wo.weight",
+          "shape": [
+            512,
+            1024
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.3.layer.2.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.4.layer.0.SelfAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.4.layer.0.SelfAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.4.layer.0.SelfAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.4.layer.0.SelfAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.4.layer.0.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.4.layer.1.EncDecAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.4.layer.1.EncDecAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.4.layer.1.EncDecAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.4.layer.1.EncDecAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.4.layer.1.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.4.layer.2.DenseReluDense.wi_0.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.4.layer.2.DenseReluDense.wi_1.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.4.layer.2.DenseReluDense.wo.weight",
+          "shape": [
+            512,
+            1024
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.4.layer.2.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.5.layer.0.SelfAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.5.layer.0.SelfAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.5.layer.0.SelfAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.5.layer.0.SelfAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.5.layer.0.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.5.layer.1.EncDecAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.5.layer.1.EncDecAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.5.layer.1.EncDecAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.5.layer.1.EncDecAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.5.layer.1.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.5.layer.2.DenseReluDense.wi_0.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.5.layer.2.DenseReluDense.wi_1.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.5.layer.2.DenseReluDense.wo.weight",
+          "shape": [
+            512,
+            1024
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.5.layer.2.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.6.layer.0.SelfAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.6.layer.0.SelfAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.6.layer.0.SelfAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.6.layer.0.SelfAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.6.layer.0.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.6.layer.1.EncDecAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.6.layer.1.EncDecAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.6.layer.1.EncDecAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.6.layer.1.EncDecAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.6.layer.1.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.6.layer.2.DenseReluDense.wi_0.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.6.layer.2.DenseReluDense.wi_1.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.6.layer.2.DenseReluDense.wo.weight",
+          "shape": [
+            512,
+            1024
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.6.layer.2.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.7.layer.0.SelfAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.7.layer.0.SelfAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.7.layer.0.SelfAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.7.layer.0.SelfAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.7.layer.0.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.7.layer.1.EncDecAttention.q.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.7.layer.1.EncDecAttention.k.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.7.layer.1.EncDecAttention.v.weight",
+          "shape": [
+            384,
+            512
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.7.layer.1.EncDecAttention.o.weight",
+          "shape": [
+            512,
+            384
+          ],
+          "dtype": "float32",
+          "group": "attn",
+          "fp32_bytes": 786432,
+          "fp16_bytes": 393216
+        },
+        {
+          "name": "decoder.block.7.layer.1.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.block.7.layer.2.DenseReluDense.wi_0.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.7.layer.2.DenseReluDense.wi_1.weight",
+          "shape": [
+            1024,
+            512
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.7.layer.2.DenseReluDense.wo.weight",
+          "shape": [
+            512,
+            1024
+          ],
+          "dtype": "float32",
+          "group": "ffn",
+          "fp32_bytes": 2097152,
+          "fp16_bytes": 1048576
+        },
+        {
+          "name": "decoder.block.7.layer.2.layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "decoder.final_layer_norm.weight",
+          "shape": [
+            512
+          ],
+          "dtype": "float32",
+          "group": null,
+          "fp32_bytes": 2048,
+          "fp16_bytes": 1024
+        },
+        {
+          "name": "lm_head.weight",
+          "shape": [
+            32128,
+            512
+          ],
+          "dtype": "float32",
+          "group": "lm_head",
+          "fp32_bytes": 65798144,
+          "fp16_bytes": 32899072
+        }
+      ],
+      "tied": false,
+      "lm_head_shares_shared": false,
+      "embed_shared": true
+    },
+    "coreml": null,
+    "ipa_bytes": null
+  }
+}

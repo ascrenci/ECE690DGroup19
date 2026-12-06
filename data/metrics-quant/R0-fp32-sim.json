@@ -1,0 +1,71 @@
+{
+  "params": {
+    "total": 76961152,
+    "embeddings": 32899072,
+    "layers": 44062080,
+    "prunable": 44040192
+  },
+  "size_mb": {
+    "fp32": 307.844608,
+    "fp16": 153.922304
+  },
+  "eval": {
+    "exact_match": 0.5478,
+    "char_similarity": 0.9641457237661152,
+    "loss": 0.11774495485745962,
+    "rows": 5000
+  },
+  "latency_ms": {
+    "cpu": 776.3710485862075,
+    "cuda": 251.16867982757773
+  },
+  "spec": {
+    "ffn": {
+      "encoder": [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "decoder": [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ]
+    },
+    "heads": {
+      "encoder": 6,
+      "decoder": 6
+    },
+    "vocab": 32128
+  },
+  "id": "R0-fp32-sim",
+  "checkpoint": "R0",
+  "config": "fp32",
+  "quant": null,
+  "calibrated": false,
+  "mode": "sim",
+  "bits": {
+    "body_bpw": 32.0,
+    "total_bytes": 307844608.0,
+    "coreml_total_bytes": 373642752.0,
+    "by_group": {
+      "embed": 65798144.0,
+      "attn": 75497472.0,
+      "None": 87552.0,
+      "ffn": 100663296.0,
+      "lm_head": 65798144.0
+    },
+    "mlpackage_bytes": null
+  },
+  "calibration": null
+}

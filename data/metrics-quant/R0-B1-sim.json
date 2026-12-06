@@ -1,0 +1,93 @@
+{
+  "params": {
+    "total": 76961152,
+    "embeddings": 32899072,
+    "layers": 44062080,
+    "prunable": 44040192
+  },
+  "size_mb": {
+    "fp32": 307.844608,
+    "fp16": 153.922304
+  },
+  "eval": {
+    "exact_match": 0.5224,
+    "char_similarity": 0.9626697991024421,
+    "loss": 0.12301186096863936,
+    "rows": 5000
+  },
+  "latency_ms": {
+    "cpu": 465.8477288276039,
+    "cuda": 159.8788471379474
+  },
+  "spec": {
+    "ffn": {
+      "encoder": [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "decoder": [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ]
+    },
+    "heads": {
+      "encoder": 6,
+      "decoder": 6
+    },
+    "vocab": 32128
+  },
+  "id": "R0-B1-sim",
+  "checkpoint": "R0",
+  "config": "B1",
+  "quant": {
+    "body": {
+      "kind": "linear",
+      "bits": 4,
+      "granularity": "per_block",
+      "block_size": 32
+    },
+    "embed": {
+      "kind": "linear",
+      "bits": 4,
+      "granularity": "per_block",
+      "block_size": 32
+    },
+    "lm_head": {
+      "kind": "linear",
+      "bits": 4,
+      "granularity": "per_block",
+      "block_size": 32
+    },
+    "calibrated": "gptq"
+  },
+  "calibrated": true,
+  "mode": "sim",
+  "bits": {
+    "body_bpw": 5.0,
+    "total_bytes": 48174592.0,
+    "coreml_total_bytes": 58455552.0,
+    "by_group": {
+      "embed": 10280960.0,
+      "attn": 11796480.0,
+      "None": 87552.0,
+      "ffn": 15728640.0,
+      "lm_head": 10280960.0
+    },
+    "mlpackage_bytes": null
+  },
+  "calibration": {
+    "file": "data/metrics-quant/calib-0-512.json"
+  }
+}
