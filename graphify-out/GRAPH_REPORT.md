@@ -1,65 +1,64 @@
 # Graph Report - ECE690DGroup19  (2026-12-06)
 
 ## Corpus Check
-- 77 files · ~20,474 words
+- 80 files · ~21,186 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 8 file(s) not represented in the graph (top: (none) 3, .csv 2, .ini 2)
+- Unclassified: 10 file(s) not represented in the graph (top: (none) 4, .ini 3, .csv 2)
 
 ## Summary
-- 699 nodes · 1231 edges · 63 communities (20 shown, 43 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 33 edges (avg confidence: 0.86)
+- 728 nodes · 1260 edges · 62 communities (24 shown, 38 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 31 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d4a3456f`
+- Built from commit: `2606ad15`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
+- T5Translator
+- test_convert_t5.py
+- test_prepare_data.py
 - test_latex_chars.py
 - test_convert_t5.py
-- convert_t5.py
-- HelloWorld
-- test_train_t5.py
 - model/tests/conftest.py
-- T5Translator
-- FakeModel
-- steps
-- Transcriber
-- steps
-- convert
-- .swiftlint.yml
-- CLAUDE.md
-- build-and-download.sh
-- download-latest.sh
-- torch
-- run.py
-- Remapped
+- pytest
+- HelloWorldTests
 - nas.py
-- Enc
-- convert_t5.py
-- FakeDataset
-- pruning/tests/conftest.py
-- FakeTrainer
-- DecoderWrapper
-- NoteBuilder
-- run.py
+- train_t5.py
+- test_prepare_data.py
+- test_run.py
+- steps
+- report.py
+- test_configs.py
+- model/tests/conftest.py
 - _MLModel
+- _Module
+- _NoGrad
+- .swiftlint.yml
+- report.py
+- test_configs.py
+- data/comparison.md
+- metrics.py
+- run.py
+- quant/tests/conftest.py
+- NoteBuilder
+- torch
+- DistillTrainer
 - Package.swift
-- swift-coverage.sh
 - .accepts
 
 ## God Nodes (most connected - your core abstractions)
 1. `main()` - 16 edges
-2. `NoteBuilder` - 15 edges
-3. `T5Translator` - 15 edges
-4. `main()` - 15 edges
-5. `prune()` - 15 edges
-6. `apply()` - 14 edges
+2. `T5Translator` - 15 edges
+3. `NoteBuilder` - 15 edges
+4. `prune()` - 15 edges
+5. `apply()` - 14 edges
+6. `main()` - 14 edges
 7. `Transcriber` - 13 edges
 8. `FakeTokenizer` - 13 edges
-9. `Remapped` - 13 edges
-10. `env()` - 13 edges
+9. `spec_of()` - 13 edges
+10. `Remapped` - 13 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Project in one paragraph` --references--> `T5Translator`  [INFERRED]
@@ -76,107 +75,123 @@
 ## Import Cycles
 - None detected.
 
-## Communities (63 total, 43 thin omitted)
+## Communities (62 total, 38 thin omitted)
 
-### Community 0 - "test_latex_chars.py"
-Cohesion: 0.06
-Nodes (29): check_tokenizer(), decode(), encode(), normalize(), normalize_spoken(), roundtrip_ok(), roundtrip_ok_many(), token_ids() (+21 more)
+### Community 0 - "T5Translator"
+Cohesion: 0.07
+Nodes (25): check_tokenizer(), decode(), encode(), normalize(), roundtrip_ok(), roundtrip_ok_many(), token_ids(), FakeTokenizer (+17 more)
 
 ### Community 1 - "test_convert_t5.py"
-Cohesion: 0.21
-Nodes (8): make_predictor(), pruned(), recorded(), run_validate(), test_validate_fails_when_logits_diverge(), test_validate_passes_when_core_ml_matches_pytorch(), test_validate_skips_off_macos(), test_validate_warns_when_greedy_outputs_differ()
+Cohesion: 0.08
+Nodes (22): convert(), DecoderWrapper, EncoderWrapper, load(), main(), validate(), make_predictor(), pruned() (+14 more)
 
-### Community 2 - "convert_t5.py"
-Cohesion: 0.10
-Nodes (27): main(), screen(), args(), read(), row(), run(), Stream, test_any_batch_size_gives_the_same_rows_and_counts() (+19 more)
+### Community 2 - "test_prepare_data.py"
+Cohesion: 0.16
+Nodes (17): normalize_spoken(), main(), screen(), test_normalize_spoken_keeps_case_and_drops_trailing_punctuation(), args(), read(), row(), run() (+9 more)
 
-### Community 3 - "HelloWorld"
-Cohesion: 0.05
-Nodes (40): PRODUCT_BUNDLE_IDENTIFIER, SWIFT_VERSION, package, product, target, dependencies, deploymentTarget, info (+32 more)
+### Community 3 - "test_latex_chars.py"
+Cohesion: 0.07
+Nodes (29): PRODUCT_BUNDLE_IDENTIFIER, SWIFT_VERSION, package, product, dependencies, deploymentTarget, info, platform (+21 more)
 
-### Community 4 - "test_train_t5.py"
-Cohesion: 0.17
-Nodes (10): data_dir(), model(), run(), _run(), test_eval_only_does_not_train(), test_fit_passes_accumulation_and_extra_kwargs_to_a_custom_trainer(), test_train_uses_all_rows_without_cuda(), test_train_with_row_limit_resume_and_cuda() (+2 more)
+### Community 4 - "test_convert_t5.py"
+Cohesion: 0.11
+Nodes (9): data_dir(), model(), run(), _run(), test_evaluate_scores_exact_match_and_similarity(), test_fit_passes_accumulation_and_extra_kwargs_to_a_custom_trainer(), evaluate(), fit() (+1 more)
 
 ### Community 5 - "model/tests/conftest.py"
-Cohesion: 0.12
-Nodes (6): _Arr, coreml(), _Module, _NoGrad, tok(), test_main_writes_kept_ids_and_validates_in_model_id_space()
+Cohesion: 0.05
+Nodes (10): _Arr, coreml(), Enc, FakeDataset, FakeModel, FakeTrainer, _MLModel, _Module (+2 more)
 
-### Community 6 - "T5Translator"
-Cohesion: 0.12
-Nodes (10): CoreML, HelloWorld, Meta, T5Error, .errorDescription, missingResource, unexpectedOutput, T5Translator (+2 more)
+### Community 6 - "pytest"
+Cohesion: 0.13
+Nodes (8): HelloWorld, T5Translator, Meta, T5Error, .errorDescription, missingResource, unexpectedOutput, VocabMappingTests
 
-### Community 8 - "steps"
+### Community 7 - "HelloWorldTests"
+Cohesion: 0.08
+Nodes (23): target, dependencies, deploymentTarget, platform, sources, type, from, url (+15 more)
+
+### Community 8 - "nas.py"
 Cohesion: 0.09
 Nodes (22): runs-on, steps, env, GH_TOKEN, T5_RELEASE, jobs, build, name (+14 more)
 
-### Community 9 - "Transcriber"
-Cohesion: 0.05
-Nodes (31): 0. Pull first, 1. Understand before changing: use the graph, 2. Ask before deciding, 3. Tests: every line, 100% coverage, 4. Plan major changes first, 5. Parallelize, 6. Conventions, Project in one paragraph (+23 more)
-
-### Community 10 - "steps"
-Cohesion: 0.13
-Nodes (19): jobs, pruning, python, swift, name, on, pull_request, push (+11 more)
-
-### Community 12 - "convert"
-Cohesion: 0.29
-Nodes (4): convert(), EncoderWrapper, test_convert_saves_encoder_and_decoder(), test_encoder_wrapper_returns_hidden_states()
-
-### Community 24 - "torch"
-Cohesion: 0.09
-Nodes (36): apply(), ffn_importance(), head_importance(), top(), uniform(), attentions(), blocks(), drop_layers() (+28 more)
-
-### Community 25 - "run.py"
+### Community 9 - "train_t5.py"
 Cohesion: 0.07
-Nodes (23): Get the images (not in git), Get the results (tracked in git), Handover: pruning results, Reproduce a row, What the results say, choose(), influence(), batches() (+15 more)
+Nodes (21): 0. Pull first, 1. Understand before changing: use the graph, 2. Ask before deciding, 3. Tests: every line, 100% coverage, 4. Plan major changes first, 5. Parallelize, 6. Conventions, Project in one paragraph (+13 more)
 
-### Community 27 - "nas.py"
+### Community 10 - "test_prepare_data.py"
+Cohesion: 0.11
+Nodes (23): jobs, pruning, python, quant, swift, name, on, pull_request (+15 more)
+
+### Community 12 - "test_run.py"
+Cohesion: 0.12
+Nodes (7): run_id(), args(), env(), go(), test_channel_only_prunes_just_one_part(), test_reeval_reproduces_a_saved_model_and_uses_extra_eval_rows(), test_run_id_covers_every_method_variant()
+
+### Community 24 - "_MLModel"
+Cohesion: 0.08
+Nodes (35): apply(), ffn_importance(), head_importance(), top(), uniform(), attentions(), blocks(), drop_layers() (+27 more)
+
+### Community 25 - "_Module"
+Cohesion: 0.11
+Nodes (16): Get the images (not in git), Get the results (tracked in git), Handover: pruning results, Reproduce a row, What the results say, eval_loss(), latency_ms(), measure() (+8 more)
+
+### Community 27 - ".swiftlint.yml"
 Cohesion: 0.16
 Nodes (18): cost(), fit_budget(), grid(), _knobs(), make_score(), score(), _move(), mutate() (+10 more)
 
-### Community 29 - "convert_t5.py"
-Cohesion: 0.18
-Nodes (6): load(), main(), validate(), test_load_plain_checkpoint(), test_load_pruned_remaps_tokenizer_over_its_full_vocab(), test_load_pruned_without_vocab_pruning_keeps_tokenizer()
+### Community 28 - "report.py"
+Cohesion: 0.24
+Nodes (12): load(), main(), markdown(), rows(), to_csv(), record(), test_load_orders_baseline_first_then_known_then_other(), test_main_writes_md_and_csv() (+4 more)
 
-### Community 31 - "pruning/tests/conftest.py"
-Cohesion: 0.29
-Nodes (6): logits(), make_model(), model(), no_gpu(), rows(), tok()
+### Community 30 - "test_configs.py"
+Cohesion: 0.23
+Nodes (10): group_of(), needs_ios18(), spec_for(), test_b3_placeholder_raises(), test_configs_resolve(), test_group_of_non_gated_and_decoder_embed(), test_group_of_tiny_t5(), test_needs_ios18() (+2 more)
 
-### Community 37 - "DecoderWrapper"
-Cohesion: 0.33
-Nodes (3): DecoderWrapper, test_decoder_wrapper_selects_position_and_rescales_when_tied(), test_main_writes_tokenizer_meta_and_converts()
+### Community 31 - "data/comparison.md"
+Cohesion: 0.25
+Nodes (5): make_model(), model(), no_gpu(), rows(), tok()
+
+### Community 32 - "metrics.py"
+Cohesion: 0.16
+Nodes (5): choose(), influence(), batches(), test_choose_keeps_block_zero_and_the_highest_influence_others(), test_influence_gives_one_nonnegative_score_per_decoder_block()
+
+### Community 37 - "run.py"
+Cohesion: 0.28
+Nodes (7): write(), load_eval(), main(), prune(), read_rows(), reeval(), test_read_rows_and_load_eval()
+
+### Community 38 - "quant/tests/conftest.py"
+Cohesion: 0.25
+Nodes (5): make_model(), model(), no_gpu(), rows(), tok()
 
 ### Community 39 - "NoteBuilder"
-Cohesion: 0.08
-Nodes (11): Foundation, Clause, Clauses, Converter, Filler, NoteBuilder, .markdown, .paragraphs (+3 more)
+Cohesion: 0.09
+Nodes (9): Clause, Clauses, Filler, NoteBuilder, .markdown, .paragraphs, Segment, ClausesTests (+1 more)
 
-### Community 43 - "run.py"
-Cohesion: 0.06
-Nodes (30): distill_loss(), DistillTrainer, load_eval(), main(), read_rows(), run_id(), test_distill_loss_ignores_padding_and_grows_with_disagreement(), test_distill_loss_is_plain_ce_share_when_student_matches_teacher() (+22 more)
+### Community 43 - "torch"
+Cohesion: 0.16
+Nodes (11): distill_loss(), test_distill_loss_ignores_padding_and_grows_with_disagreement(), test_distill_loss_is_plain_ce_share_when_student_matches_teacher(), test_trainer_step_maps_ids_for_a_vocab_pruned_student(), test_trainer_step_with_full_vocab_teacher(), train_rows(), test_apply_prunes_model_and_returns_matching_tokenizer(), test_kept_ids_are_sorted_specials_plus_used_tokens() (+3 more)
 
 ### Community 512 - ".accepts"
-Cohesion: 0.08
-Nodes (9): NotesKit, MathDetector, Words, MathGuard, ConverterTests, Failed, MathDetectorTests, MathGuardTests (+1 more)
+Cohesion: 0.07
+Nodes (11): CoreML, Foundation, Converter, MathDetector, Words, MathGuard, ConverterTests, Failed (+3 more)
 
 ## Knowledge Gaps
-- **11 isolated node(s):** `LaTeXSwiftUI`, `AVFoundation`, `PackageDescription`, `.paragraphs`, `.markdown` (+6 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 271 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **43 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **11 isolated node(s):** `HelloWorld`, `LaTeXSwiftUI`, `CoreML`, `Tokenizers`, `missingResource` (+6 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 287 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **38 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `packages` connect `Transcriber` to `HelloWorld`?**
-  _High betweenness centrality (0.032) - this node is a cross-community bridge._
-- **Are the 3 inferred relationships involving `NoteBuilder` (e.g. with `ContentView` and `.body`) actually correct?**
-  _`NoteBuilder` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `LaTeXSwiftUI`, `AVFoundation`, `PackageDescription` to the rest of the system?**
+- **What connects `HelloWorld`, `LaTeXSwiftUI`, `CoreML` to the rest of the system?**
   _11 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `T5Translator` be split into smaller, more focused modules?**
+  _Cohesion score 0.06763285024154589 - nodes in this community are weakly interconnected._
+- **Should `test_convert_t5.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.07957957957957958 - nodes in this community are weakly interconnected._
 - **Should `test_latex_chars.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.05858585858585859 - nodes in this community are weakly interconnected._
-- **Why does `Transcriber` connect `Transcriber` to `.accepts`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
-- **Should `convert_t5.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.10101010101010101 - nodes in this community are weakly interconnected._
-- **Should `HelloWorld` be split into smaller, more focused modules?**
-  _Cohesion score 0.04878048780487805 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06896551724137931 - nodes in this community are weakly interconnected._
+- **Should `test_convert_t5.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.11428571428571428 - nodes in this community are weakly interconnected._
+- **Should `model/tests/conftest.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.046511627906976744 - nodes in this community are weakly interconnected._
+- **Should `pytest` be split into smaller, more focused modules?**
+  _Cohesion score 0.12923076923076923 - nodes in this community are weakly interconnected._
