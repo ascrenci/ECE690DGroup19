@@ -10,15 +10,17 @@ Outputs, under --out:
 First pass, deliberately simple (pruning/quantization/KV-cache come later):
   * fixed sequence lengths (inputs are padded),
   * decoder recomputes the whole prefix every step (no KV cache),
-  * float32 weights (T5 is fragile in fp16),
+  * float32 weights by default (T5 is fragile in fp16); --precision fp16 and --quant A1..A5 opt in,
   * the decoder only returns logits for ONE position, selected by `position`,
     so we don't compute/copy a (max_dec x vocab) logits tensor every step.
 
 Conversion works on any OS, but validation (running the Core ML models) needs macOS.
 """
 import argparse
+import copy
 import json
 import platform
+import re
 import sys
 from pathlib import Path
 
@@ -29,8 +31,57 @@ from transformers import AutoTokenizer, T5Config, T5ForConditionalGeneration
 
 import latex_chars
 
+QUANT = Path(__file__).resolve().parent.parent / "quant"
+sys.path.insert(0, str(QUANT))
+import configs  # noqa: E402  (quant/configs.py)
+
 PROMPT = latex_chars.PROMPT  # shared with training; also written to t5_meta.json for the app
 PRUNING = Path(__file__).resolve().parent.parent / "pruning"
+
+# Core ML const names are the torch parameter names with "." -> "_" (plus prefixes/suffixes the converter adds).
+_COREML_GROUPS = (
+    (re.compile(r"(^|_)(shared|embed_tokens)_weight"), "embed"),
+    (re.compile(r"(^|_)lm_head_weight"), "lm_head"),
+    (re.compile(r"_(SelfAttention|EncDecAttention)_[qkvo]_weight"), "attn"),
+    (re.compile(r"_DenseReluDense_(wi_0|wi_1|wi|wo)_weight"), "ffn"),
+)
+
+
+def coreml_group(const_name):
+    """configs.group_of for a Core ML const name; None for norms, relative_attention_bias, activations."""
+    return next((group for rx, group in _COREML_GROUPS if rx.search(const_name)), None)
+
+
+def optimization_plan(cfg, weight_names):
+    """[(kind, {const name: spec})] in the order to apply. Palettization first, then linear: the weight sets are
+    disjoint, so each pass only touches its own consts."""
+    by_kind = {"palettize": {}, "linear": {}}
+    for name in weight_names:
+        group = coreml_group(name)
+        spec = group and configs.spec_for(cfg, group)
+        if spec:
+            by_kind[spec["kind"]][name] = spec
+    return [(kind, specs) for kind, specs in by_kind.items() if specs]
+
+
+def quantize(mlmodel, cfg):
+    """Weight-only compression of a converted program; compute stays in the program's precision."""
+    import coremltools as ct
+
+    opt = ct.optimize.coreml
+    for kind, specs in optimization_plan(cfg, opt.get_weights_metadata(mlmodel)):
+        if kind == "linear":
+            make = lambda s: opt.OpLinearQuantizerConfig(  # noqa: E731
+                mode="linear_symmetric", dtype=f"int{s['bits']}", granularity=s["granularity"],
+                block_size=s.get("block_size", 32), weight_threshold=configs.WEIGHT_THRESHOLD)
+            apply = opt.linear_quantize_weights
+        else:
+            make = lambda s: opt.OpPalettizerConfig(  # noqa: E731
+                mode="kmeans", nbits=s["bits"], granularity=s["granularity"],
+                weight_threshold=configs.WEIGHT_THRESHOLD)
+            apply = opt.palettize_weights
+        mlmodel = apply(mlmodel, opt.OptimizationConfig(op_name_configs={n: make(s) for n, s in specs.items()}))
+    return mlmodel
 
 
 class EncoderWrapper(nn.Module):
@@ -61,7 +112,7 @@ class DecoderWrapper(nn.Module):
         return self.lm_head(hidden)[:, 0, :]  # (1, vocab)
 
 
-def convert(model, enc_len, dec_len, out):
+def convert(model, enc_len, dec_len, out, precision="fp32", cfg=None):
     import coremltools as ct
 
     d_model = model.config.d_model
@@ -80,9 +131,11 @@ def convert(model, enc_len, dec_len, out):
             inputs=inputs,
             outputs=outputs,
             convert_to="mlprogram",
-            minimum_deployment_target=ct.target.iOS17,
-            compute_precision=ct.precision.FLOAT32,
+            minimum_deployment_target=ct.target.iOS18 if cfg and configs.needs_ios18(cfg) else ct.target.iOS17,
+            compute_precision={"fp32": ct.precision.FLOAT32, "fp16": ct.precision.FLOAT16}[precision],
         )
+        if cfg:
+            ml = quantize(ml, cfg)
         ml.save(str(path))
 
     to_ml(
@@ -109,8 +162,15 @@ def convert(model, enc_len, dec_len, out):
     )
 
 
-def validate(model, tokenizer, enc_len, dec_len, out, max_new=24):
-    """Compare Core ML greedy decoding against PyTorch. Needs macOS."""
+def greedy_agrees(seq, ref):
+    return seq[: len(ref)] == ref[: len(seq)]
+
+
+def validate(model, tokenizer, enc_len, dec_len, out, fq=None, max_new=24):
+    """Compare Core ML greedy decoding against PyTorch. Needs macOS.
+
+    fq is the PyTorch fake-quant model for a --quant run: then the logit diffs are only printed and the run
+    fails only when Core ML's greedy output differs from fq's."""
     if platform.system() != "Darwin":
         print("skipping validation (Core ML runtime needs macOS)")
         return
@@ -152,19 +212,29 @@ def validate(model, tokenizer, enc_len, dec_len, out, max_new=24):
         if nxt == eos:
             break
 
-    with torch.no_grad():
-        ref_in = torch.tensor([token_ids])
-        ref_logits = model(input_ids=ref_in, decoder_input_ids=torch.tensor([[start]])).logits[0, 0].numpy()
-        ref = model.generate(ref_in, do_sample=False, max_new_tokens=max_new)[0].tolist()
+    def reference(m):
+        with torch.no_grad():
+            ref_in = torch.tensor([token_ids])
+            logits = m(input_ids=ref_in, decoder_input_ids=torch.tensor([[start]])).logits[0, 0].numpy()
+            return float(np.abs(first_logits - logits).max()), m.generate(ref_in, do_sample=False, max_new_tokens=max_new)[0].tolist()
 
-    diff = float(np.abs(first_logits - ref_logits).max())
+    diff, ref = reference(model)
     print(f"first-step max |logit diff| vs PyTorch: {diff:.5f}")
     print(f"Core ML : {tokenizer.decode(seq, skip_special_tokens=True)!r}")
     print(f"PyTorch : {tokenizer.decode(ref, skip_special_tokens=True)!r}")
-    if seq[: len(ref)] != ref[: len(seq)]:
-        print("WARNING: greedy outputs differ")
-    if diff > 0.05:
-        sys.exit(f"validation failed: logits differ by {diff}")
+    print(f"greedy agrees with PyTorch: {greedy_agrees(seq, ref)}")
+    if fq is None:
+        if not greedy_agrees(seq, ref):
+            print("WARNING: greedy outputs differ")
+        if diff > 0.05:
+            sys.exit(f"validation failed: logits differ by {diff}")
+        return
+    fq_diff, fq_ref = reference(fq)
+    print(f"first-step max |logit diff| vs fake-quant: {fq_diff:.5f}")
+    print(f"Fake-quant : {tokenizer.decode(fq_ref, skip_special_tokens=True)!r}")
+    print(f"greedy agrees with fake-quant: {greedy_agrees(seq, fq_ref)}")
+    if not greedy_agrees(seq, fq_ref):
+        sys.exit("validation failed: Core ML greedy output differs from the fake-quant model")
 
 
 def load(path):
@@ -189,7 +259,10 @@ def main():
     ap.add_argument("--enc-len", type=int, default=128, help="max encoder tokens (padded)")
     ap.add_argument("--dec-len", type=int, default=128, help="max decoder tokens (padded)")
     ap.add_argument("--no-validate", action="store_true")
+    ap.add_argument("--precision", choices=["fp32", "fp16"], default="fp32", help="fp16 is variant A0")
+    ap.add_argument("--quant", choices=["A1", "A2", "A3", "A4", "A5"], help="weight-only config from quant/configs.py")
     args = ap.parse_args()
+    cfg = configs.CONFIGS[args.quant] if args.quant else None
 
     args.out.mkdir(parents=True, exist_ok=True)
     tok_dir = args.out / "t5_tokenizer"
@@ -215,14 +288,22 @@ def main():
                 "latexDecode": [list(step) for step in latex_chars.DECODE_STEPS],
                 # Pruned vocab: model id i is tokenizer id keptIds[i]. Null when the vocab is unpruned.
                 "keptIds": kept,
+                "precision": args.precision,
+                "quant": args.quant,
             },
             indent=2,
         )
     )
 
-    convert(model, args.enc_len, args.dec_len, args.out)
+    convert(model, args.enc_len, args.dec_len, args.out, args.precision, cfg)
     if not args.no_validate:
-        validate(model, model_tokenizer, args.enc_len, args.dec_len, args.out)
+        fq = None
+        if cfg:
+            import fakequant
+
+            fq = copy.deepcopy(model)
+            fakequant.apply(fq, cfg)
+        validate(model, model_tokenizer, args.enc_len, args.dec_len, args.out, fq)
     print(f"done -> {args.out}")
 
 
