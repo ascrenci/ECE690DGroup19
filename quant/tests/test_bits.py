@@ -11,22 +11,22 @@ P6 = {"kind": "palettize", "bits": 6, "granularity": "per_tensor"}
 
 def test_unquantized_and_threshold_edge():
     assert bits.tensor_bits((64, 32), None) == 2048 * 32
-    assert bits.tensor_bits((2047,), I8) == 2047 * 32  # just under the threshold
-    assert bits.tensor_bits((1, 2048), I8, base_bits=16) == 2048 * 8 + 16  # exactly at it is quantized
+    assert bits.tensor_bits((2048,), I8) == 2048 * 32  # exactly at the threshold stays unquantized
+    assert bits.tensor_bits((1, 2049), I8, base_bits=16) == 2049 * 8 + 16  # just over it is quantized
 
 
 def test_per_channel():
-    assert bits.tensor_bits((64, 32), I8) == 2048 * 8 + 64 * 16
-    assert bits.tensor_bits((64, 32), I8, scale_bits=32) == 2048 * 8 + 64 * 32
+    assert bits.tensor_bits((128, 32), I8) == 4096 * 8 + 128 * 16
+    assert bits.tensor_bits((128, 32), I8, scale_bits=32) == 4096 * 8 + 128 * 32
 
 
 def test_per_block_ceil():
-    assert bits.tensor_bits((64, 32), B4) == 2048 * 4 + 64 * 1 * 16
+    assert bits.tensor_bits((128, 32), B4) == 4096 * 4 + 128 * 1 * 16
     assert bits.tensor_bits((40, 100), B4) == 4000 * 4 + 40 * 4 * 16  # ceil(100/32) = 4
 
 
 def test_palettize():
-    assert bits.tensor_bits((64, 32), P6) == 2048 * 6 + 64 * 16
+    assert bits.tensor_bits((128, 32), P6) == 4096 * 6 + 64 * 16
 
 
 def expected(model, cfg):
