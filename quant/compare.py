@@ -29,7 +29,7 @@ def rows(records):
     for r in records:
         exact, b = r["eval"]["exact_match"], r["bits"]
         base = ref.get((r["checkpoint"], r["mode"]))
-        pkg = b["mlpackage_bytes"]
+        pkg = b.get("mlpackage_bytes")
         out.append([
             r["id"], r["checkpoint"], r["config"], "yes" if r["calibrated"] else "no",
             fmt(b["body_bpw"], ".2f"), fmt(b["total_bytes"] and b["total_bytes"] / 1e6, ".1f"),

@@ -31,6 +31,14 @@ def mdir(tmp_path):
     return d
 
 
+def test_nanoquant_record_without_mlpackage(mdir):
+    r = rec("R1", "C2", "nanoquant-sim", 0.3, cal=True)
+    del r["bits"]["mlpackage_bytes"]  # nanoquant/run.py writes its own bits summary
+    (mdir / "R1-C2-nanoquant-sim.json").write_text(json.dumps(r))
+    by = {row[0]: row for row in report.rows(report.load(mdir))}
+    assert by["R1-C2-nanoquant-sim"][6] == "n/a"
+
+
 def test_order_and_reference(mdir):
     table = report.rows(report.load(mdir))
     assert [r[0] for r in table] == ["R0-A1-sim", "R1-fp32-coreml1000", "R1-A1-coreml1000", "R1-fp32-sim", "R1-A3-sim",
