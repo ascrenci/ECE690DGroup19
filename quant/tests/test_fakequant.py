@@ -75,6 +75,12 @@ def test_palettize_few_distinct_values():
     assert torch.allclose(fakequant.quantize_tensor(w, PAL), w)
 
 
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="needs a GPU")
+def test_palettize_on_cuda():
+    w = torch.randn(64, 64, device="cuda")
+    assert fakequant.quantize_tensor(w, PAL).device == w.device
+
+
 def test_a0_noop(big):
     before = logits(big)
     assert fakequant.apply(big, configs.CONFIGS["A0"]) == {}

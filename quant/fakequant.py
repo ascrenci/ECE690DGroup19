@@ -31,7 +31,7 @@ def _palettize(w, spec):
     for _ in range(_KMEANS_ITERS):
         centers = centers.sort().values
         idx = torch.bucketize(flat, (centers[1:] + centers[:-1]) / 2)
-        sums = torch.zeros(k).index_add_(0, idx, flat)
+        sums = torch.zeros(k, device=flat.device).index_add_(0, idx, flat)
         counts = torch.bincount(idx, minlength=k)
         centers = torch.where(counts > 0, sums / counts.clamp(min=1), centers)
     idx = torch.bucketize(flat, (centers[1:] + centers[:-1]) / 2)
