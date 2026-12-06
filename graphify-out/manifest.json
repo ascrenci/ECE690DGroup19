@@ -516,9 +516,9 @@
     "semantic_hash": ""
   },
   "quant/audit.py": {
-    "mtime": 1796590017.8763244,
-    "seen": 1796599978.0948682,
-    "ast_hash": "eaf69021c44214e8173ec0dc29e22e96",
+    "mtime": 1796600267.0362263,
+    "seen": 1796600285.494575,
+    "ast_hash": "0d9c61ad3e62e7536409b044bf185e01",
     "semantic_hash": ""
   },
   "quant/bits.py": {
@@ -612,9 +612,9 @@
     "semantic_hash": ""
   },
   "quant/tests/test_audit.py": {
-    "mtime": 1796590017.8778968,
-    "seen": 1796599978.0948822,
-    "ast_hash": "6f2355d871fe7ee57e3b0392090c163a",
+    "mtime": 1796600262.1615965,
+    "seen": 1796600285.4945903,
+    "ast_hash": "cf742ac63c496930ab2b4b68693d44e8",
     "semantic_hash": ""
   },
   "quant/tests/test_bits.py": {
@@ -744,8 +744,8 @@
     "semantic_hash": ""
   },
   "data/metrics-quant/audit.json": {
-    "mtime": 1796595339.5670788,
-    "seen": 1796599978.0948317,
+    "mtime": 1796600281.8201163,
+    "seen": 1796600285.4945314,
     "ast_hash": "37e0577982654e0dd4953f381418ab6e",
     "semantic_hash": ""
   },
