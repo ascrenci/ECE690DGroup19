@@ -1,4 +1,5 @@
 import AVFoundation
+import NotesKit
 import WhisperKit
 
 /// Step-1 test harness: record a short clip to a file, then run Whisper on it.
@@ -6,6 +7,10 @@ import WhisperKit
 final class Transcriber: ObservableObject {
     @Published var status = "Idle"
     @Published var transcript = ""
+    /// Final segments, in order; Whisper never revises them, so notes can be built from each one once.
+    @Published var confirmed: [NotesKit.Segment] = []
+    /// The model's current guess after the confirmed segments; may still change.
+    @Published var pending = ""
     @Published var isBusy = false
     @Published var isStreaming = false
 
@@ -50,16 +55,22 @@ final class Transcriber: ObservableObject {
             decodingOptions: DecodingOptions(skipSpecialTokens: true)
         ) { [weak self] _, state in
             // Confirmed segments are final; the rest is the model's current guess and may still change.
-            let confirmed = state.confirmedSegments.map(\.text).joined()
+            let confirmed = state.confirmedSegments.map {
+                NotesKit.Segment(text: $0.text, start: $0.start, end: $0.end)
+            }
             let pending = state.unconfirmedSegments.map(\.text).joined()
             Task { @MainActor in
-                self?.transcript = confirmed + pending
+                self?.confirmed = confirmed
+                self?.pending = pending
+                self?.transcript = confirmed.map(\.text).joined() + pending
                 self?.status = state.isRecording ? "Listening… \(state.currentText)" : "Stopped"
             }
         }
         self.streamer = streamer
         isStreaming = true
         transcript = ""
+        confirmed = []
+        pending = ""
         do {
             // Returns only after stopStreamTranscription() ends the loop.
             try await streamer.startStreamTranscription()
