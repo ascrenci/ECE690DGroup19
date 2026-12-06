@@ -35,8 +35,12 @@ def test_nanoquant_record_without_mlpackage(mdir):
     r = rec("R1", "C2", "nanoquant-sim", 0.3, cal=True)
     del r["bits"]["mlpackage_bytes"]  # nanoquant/run.py writes its own bits summary
     (mdir / "R1-C2-nanoquant-sim.json").write_text(json.dumps(r))
-    by = {row[0]: row for row in report.rows(report.load(mdir))}
+    table = report.rows(report.load(mdir))
+    by = {row[0]: row for row in table}
     assert by["R1-C2-nanoquant-sim"][6] == "n/a"
+    assert by["R1-C2-nanoquant-sim"][8] == "-60.0 pt"  # vs the sim fp32 row: same eval protocol
+    ids = [row[0] for row in table]
+    assert ids.index("R1-B1-sim") < ids.index("R1-C2-nanoquant-sim") < ids.index("R1-ZZ-sim")
 
 
 def test_order_and_reference(mdir):
