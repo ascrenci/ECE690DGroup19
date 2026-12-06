@@ -5,9 +5,12 @@ Merges the entry into data/metrics-quant/audit.json.
 """
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import configs
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "model"))  # convert_t5
 
 OUT = Path(__file__).resolve().parent.parent / "data" / "metrics-quant" / "audit.json"
 

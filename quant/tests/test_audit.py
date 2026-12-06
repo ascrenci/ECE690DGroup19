@@ -114,3 +114,11 @@ def test_script_entry(tmp_path, model, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["audit.py", "--checkpoint", "x", "--id", "R1", "--out", str(out)])
     runpy.run_path(audit.__file__, run_name="__main__")
     assert out.exists()
+
+
+def test_script_finds_model_without_pythonpath():
+    import subprocess
+    from pathlib import Path
+    quant = str(Path(audit.__file__).parent)  # what `python quant/audit.py` puts on sys.path, and nothing else
+    code = f"import sys; sys.path.insert(0, {quant!r}); import audit, convert_t5"
+    subprocess.run([sys.executable, "-I", "-c", code], check=True)
