@@ -13,6 +13,8 @@ packages:
   LaTeXSwiftUI:
     url: https://github.com/colinc86/LaTeXSwiftUI
     from: "2.0.0"
+  NotesKit:
+    path: NotesKit
 
 targets:
   HelloWorld:
@@ -34,6 +36,7 @@ targets:
       - package: swift-transformers
         product: Tokenizers
       - package: LaTeXSwiftUI
+      - package: NotesKit
 
     info:
       path: HelloWorld/Info.plist
