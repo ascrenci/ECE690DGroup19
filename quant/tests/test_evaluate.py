@@ -17,7 +17,8 @@ def env(monkeypatch, model, tok, tmp_path):
     calls = {"apply": [], "summary": [], "load": []}
     fq = types.SimpleNamespace(apply=lambda m, cfg: calls["apply"].append(cfg))
 
-    def summary(m, cfg, base_bits=32):
+    def summary(m, cfg, base_bits=32, scale_bits=16):
+        assert scale_bits == base_bits
         calls["summary"].append((cfg, base_bits))
         return {"body_bpw": 4.5, "total_bytes": 10, "by_group": {}}
 
@@ -88,7 +89,7 @@ def test_cuda_move(env, tmp_path, monkeypatch):
 
 
 def test_record_real_measure(model, tok, rows, monkeypatch):
-    monkeypatch.setitem(sys.modules, "bits", types.SimpleNamespace(summary=lambda m, c, base_bits=32: {"body_bpw": 1}))
+    monkeypatch.setitem(sys.modules, "bits", types.SimpleNamespace(summary=lambda m, c, base_bits=32, scale_bits=16: {"body_bpw": 1}))
     monkeypatch.setattr(metrics, "measure", lambda m, t, r: {"eval": {}})
     rec = evaluate.record(model, tok, rows, variant_id="v", checkpoint="c", cfg_id="A1", calibrated=False,
                           mode="sim", extra={"x": 1})

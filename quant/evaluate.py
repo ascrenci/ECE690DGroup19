@@ -28,7 +28,8 @@ def record(model, tok, eval_rows, *, variant_id, checkpoint, cfg_id, calibrated,
 
     cfg = configs.CONFIGS.get(cfg_id)
     fp16 = bool(cfg) and cfg.get("precision") == "fp16"
-    summary = bits.summary(model, cfg or {}, base_bits=16 if fp16 else 32)
+    width = 16 if fp16 else 32  # coremltools stores scales in the weight dtype
+    summary = bits.summary(model, cfg or {}, base_bits=width, scale_bits=width)
     return {**metrics.measure(model, tok, eval_rows), "id": variant_id, "checkpoint": checkpoint, "config": cfg_id,
             "quant": cfg, "calibrated": calibrated, "mode": mode, "bits": {**summary, "mlpackage_bytes": None},
             "calibration": None, **(extra or {})}
