@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Downloads the IPA artifact from the latest successful build run to ./dist (no new build is triggered)
+# Downloads the IPA artifact from the latest successful build run to ./dist (no new build is triggered).
+# Pass a run ID to download that run instead: a run that just finished can take a few seconds to be listed as
+# successful, so "latest" still returns the one before it.
 set -euo pipefail
 
 WORKFLOW="build.yml"
@@ -11,21 +13,30 @@ if ! command -v gh >/dev/null 2>&1; then
     exit 1
 fi
 
-echo "==> Finding latest successful run..."
-RUN_INFO=$(gh run list \
-    --workflow="$WORKFLOW" \
-    --status=success \
-    --limit=1 \
-    --json databaseId,createdAt,headSha \
-    --jq '.[0] | select(. != null) | "\(.databaseId) \(.headSha[0:7]) \(.createdAt)"')
-
-if [[ -z "$RUN_INFO" ]]; then
-    echo "ERROR: No successful workflow runs found." >&2
-    exit 1
+if [[ -n "${1:-}" ]]; then
+    RUN_INFO=$(gh run view "$1" \
+        --json databaseId,createdAt,headSha,conclusion \
+        --jq 'select(.conclusion == "success") | "\(.databaseId) \(.headSha[0:7]) \(.createdAt)"')
+    if [[ -z "$RUN_INFO" ]]; then
+        echo "ERROR: Run $1 has not succeeded." >&2
+        exit 1
+    fi
+else
+    echo "==> Finding latest successful run..."
+    RUN_INFO=$(gh run list \
+        --workflow="$WORKFLOW" \
+        --status=success \
+        --limit=1 \
+        --json databaseId,createdAt,headSha \
+        --jq '.[0] | select(. != null) | "\(.databaseId) \(.headSha[0:7]) \(.createdAt)"')
+    if [[ -z "$RUN_INFO" ]]; then
+        echo "ERROR: No successful workflow runs found." >&2
+        exit 1
+    fi
 fi
 
 read -r RUN_ID SHA CREATED <<< "$RUN_INFO"
-echo "==> Latest successful run: $RUN_ID (commit $SHA, $CREATED)"
+echo "==> Run: $RUN_ID (commit $SHA, $CREATED)"
 
 rm -rf "$OUTPUT_DIR"
 mkdir -p "$OUTPUT_DIR"
