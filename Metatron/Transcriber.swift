@@ -13,6 +13,8 @@ final class Transcriber: ObservableObject {
     @Published private(set) var isReady = false
     /// True while the final pass after a stop transcribes the last words; the document isn't complete yet.
     @Published private(set) var isFinishing = false
+    /// Seconds of audio per second of work in the last final pass; the stream's own passes don't report timings.
+    @Published private(set) var whisperSpeed: Double?
     /// Loading progress or the last failure; nil when there is nothing to report.
     @Published private(set) var message: String?
 
@@ -98,9 +100,13 @@ final class Transcriber: ObservableObject {
         options.clipTimestamps = [confirmedEnd]
         // Stopping keeps the recorded samples; only the next recording clears them.
         let samples = Array(whisper.audioProcessor.audioSamples)
+        let start = ContinuousClock.now
         guard let results = try? await whisper.transcribe(audioArray: samples, decodeOptions: options) else {
             return nil
         }
+        let audioSeconds = Double(samples.count) / Double(WhisperKit.sampleRate) - Double(confirmedEnd)
+        // Under half a second of new audio gives a noisy speed.
+        if audioSeconds > 0.5 { whisperSpeed = audioSeconds / (ContinuousClock.now - start).seconds }
         return results.flatMap(\.segments).map {
             NotesKit.Segment(text: $0.text, start: $0.start + offset, end: $0.end + offset)
         }
@@ -115,5 +121,6 @@ final class Transcriber: ObservableObject {
         confirmed = []
         pendingSegments = []
         pending = ""
+        whisperSpeed = nil
     }
 }
