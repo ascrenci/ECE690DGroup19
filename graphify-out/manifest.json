@@ -396,9 +396,9 @@
     "semantic_hash": ""
   },
   "NotesKit/Sources/NotesKit/Converter.swift": {
-    "mtime": 1796587147.5966642,
-    "seen": 1796600789.1194913,
-    "ast_hash": "4454388660dbef7f7eea5eb15a50e706",
+    "mtime": 1796611675.176617,
+    "seen": 1796611912.9513075,
+    "ast_hash": "be884ae7128c9a1cea37929e6671fba2",
     "semantic_hash": ""
   },
   "NotesKit/Sources/NotesKit/MathDetector.swift": {
@@ -414,8 +414,8 @@
     "semantic_hash": ""
   },
   "NotesKit/Sources/NotesKit/Notes.swift": {
-    "mtime": 1796608321.7926772,
-    "seen": 1796608377.9114227,
+    "mtime": 1796609616.400437,
+    "seen": 1796611912.9513075,
     "ast_hash": "513085d91a53e4cb8885dfd08156a800",
     "semantic_hash": ""
   },
@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "NotesKit/Tests/NotesKitTests/ConverterTests.swift": {
-    "mtime": 1796587147.5966642,
-    "seen": 1796600789.1194913,
-    "ast_hash": "dd6c14f4157e0d6a0d9fa620ce287e0f",
+    "mtime": 1796611675.178623,
+    "seen": 1796611912.9513075,
+    "ast_hash": "1a90134f58f9dbf4df7318f5509d3fd1",
     "semantic_hash": ""
   },
   "NotesKit/Tests/NotesKitTests/MathDetectorTests.swift": {
@@ -444,8 +444,8 @@
     "semantic_hash": ""
   },
   "NotesKit/Tests/NotesKitTests/NotesTests.swift": {
-    "mtime": 1796608321.7926772,
-    "seen": 1796608377.9114227,
+    "mtime": 1796609616.4024196,
+    "seen": 1796611912.9513075,
     "ast_hash": "7cc6f492380fc94f858e21857d1a21c9",
     "semantic_hash": ""
   },
@@ -762,9 +762,9 @@
     "semantic_hash": ""
   },
   "Metatron/ContentView.swift": {
-    "mtime": 1796609426.1724362,
-    "seen": 1796609428.4468572,
-    "ast_hash": "f110d0e959790918be4ff66ca3d11c05",
+    "mtime": 1796611904.1561046,
+    "seen": 1796611912.9513075,
+    "ast_hash": "1687010b07b19e6fcbf722489105e205",
     "semantic_hash": ""
   },
   "Metatron/MetatronApp.swift": {
@@ -780,9 +780,9 @@
     "semantic_hash": ""
   },
   "Metatron/Transcriber.swift": {
-    "mtime": 1796609414.6752367,
-    "seen": 1796609428.4468572,
-    "ast_hash": "77ca7ca0db76176e052df13741c5eec1",
+    "mtime": 1796611870.0154333,
+    "seen": 1796611912.9513075,
+    "ast_hash": "1427a46888bbf127102b8ea83124fed1",
     "semantic_hash": ""
   },
   "Metatron/Assets.xcassets/AppIcon.appiconset/AppIcon.png": {
@@ -792,15 +792,81 @@
     "semantic_hash": ""
   },
   "NotesKit/Sources/NotesKit/Session.swift": {
-    "mtime": 1796608311.914376,
-    "seen": 1796608377.9114227,
-    "ast_hash": "0178b0f22e583f504c99feaf7097b982",
+    "mtime": 1796609616.4024196,
+    "seen": 1796611912.9513075,
+    "ast_hash": "650623f9b40de31d303a940b78abc692",
     "semantic_hash": ""
   },
   "NotesKit/Tests/NotesKitTests/SessionTests.swift": {
-    "mtime": 1796608312.8190196,
-    "seen": 1796608377.9114227,
-    "ast_hash": "ddde4b9d889a6885111533419913b127",
+    "mtime": 1796609616.4024196,
+    "seen": 1796611912.9513075,
+    "ast_hash": "5bd157e1eeabcd9cb70c19e18dc43754",
+    "semantic_hash": ""
+  },
+  "Metatron/DeviceProbe.swift": {
+    "mtime": 1796611835.348333,
+    "seen": 1796611912.9513075,
+    "ast_hash": "2181ec57e7ab37893a45d4569b3e36dc",
+    "semantic_hash": ""
+  },
+  "Metatron/MetricsTab.swift": {
+    "mtime": 1796611890.211992,
+    "seen": 1796611912.9513075,
+    "ast_hash": "ad24f7734da27207ed86b2e351b1ac34",
+    "semantic_hash": ""
+  },
+  "NotesKit/Sources/NotesKit/LaTeXCleanup.swift": {
+    "mtime": 1796611675.176617,
+    "seen": 1796611912.9513075,
+    "ast_hash": "1f6b5f1fc9ce80777fa665d06c1585a0",
+    "semantic_hash": ""
+  },
+  "NotesKit/Sources/NotesKit/MathJaxMacros.swift": {
+    "mtime": 1796611675.178623,
+    "seen": 1796611912.9513075,
+    "ast_hash": "75810135126264c98b152edf09ed35cd",
+    "semantic_hash": ""
+  },
+  "NotesKit/Sources/NotesKit/Metrics.swift": {
+    "mtime": 1796611822.5466197,
+    "seen": 1796611912.9513075,
+    "ast_hash": "b69e647a3f66e71346cbd5b90008dfbf",
+    "semantic_hash": ""
+  },
+  "NotesKit/Tests/NotesKitTests/LaTeXCleanupTests.swift": {
+    "mtime": 1796611675.178623,
+    "seen": 1796611912.9513075,
+    "ast_hash": "1a1a6f8abc23a819c6a0f88deb31f527",
+    "semantic_hash": ""
+  },
+  "NotesKit/Tests/NotesKitTests/MetricsTests.swift": {
+    "mtime": 1796611822.62274,
+    "seen": 1796611912.9513075,
+    "ast_hash": "d7fab348ba6b7f139083dbf3d224d0d6",
+    "semantic_hash": ""
+  },
+  "Presentation/ECE 690D Progress.pptx.pdf": {
+    "mtime": 1796610256.713554,
+    "seen": 1796611912.9513075,
+    "ast_hash": "f584caee09edec2ed5cd541f9c9f17a5",
+    "semantic_hash": ""
+  },
+  "Presentation/Metatron_ECE690D_Proposal.pdf": {
+    "mtime": 1796610266.8866434,
+    "seen": 1796611912.9513075,
+    "ast_hash": "d495590d6fd36be41f3ce0ccb33c8db8",
+    "semantic_hash": ""
+  },
+  "Presentation/Rubric.pdf": {
+    "mtime": 1796610702.5686412,
+    "seen": 1796611912.9513075,
+    "ast_hash": "a46b8df5fcf66cd1b6452a7db35b17d3",
+    "semantic_hash": ""
+  },
+  "Presentation/Screenshot 2026-12-06 212621.png": {
+    "mtime": 1796610410.3990133,
+    "seen": 1796611912.9513075,
+    "ast_hash": "20938e93656c0219ee4f72d076359e65",
     "semantic_hash": ""
   }
 }
