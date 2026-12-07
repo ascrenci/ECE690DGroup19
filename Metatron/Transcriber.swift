@@ -34,13 +34,35 @@ final class Transcriber: ObservableObject {
         guard whisper == nil else { return }
         message = "Loading \(modelName)… (first launch downloads + compiles, can take a minute)"
         do {
-            // load: true, else WhisperKit defers loading (and the tokenizer streaming needs) to the first transcribe().
-            whisper = try await WhisperKit(WhisperKitConfig(model: modelName, load: true))
+            whisper = try await Self.loadWhisper(modelName)
             isReady = true
             message = nil
         } catch {
             message = "Speech model failed to load: \(error.localizedDescription)"
         }
+    }
+
+    private static let savedFolderKey = "whisperModelFolder"
+
+    /// WhisperKit contacts Hugging Face on every load unless handed a local folder, so launches after the first
+    /// reuse the first download and work offline. The folder is saved relative to the app's home directory,
+    /// whose absolute path changes when the app is reinstalled.
+    private static func loadWhisper(_ model: String) async throws -> WhisperKit {
+        let home = URL(fileURLWithPath: NSHomeDirectory()).resolvingSymlinksInPath().path
+        if let relative = UserDefaults.standard.string(forKey: savedFolderKey) {
+            let folder = home + "/" + relative
+            // load: true, else WhisperKit defers loading (and the tokenizer streaming needs) to the first transcribe().
+            if FileManager.default.fileExists(atPath: folder), let whisper = try? await WhisperKit(
+                WhisperKitConfig(model: model, modelFolder: folder, load: true, download: false)
+            ) {
+                return whisper
+            }
+        }
+        let whisper = try await WhisperKit(WhisperKitConfig(model: model, load: true))
+        if let folder = whisper.modelFolder?.resolvingSymlinksInPath().path, folder.hasPrefix(home + "/") {
+            UserDefaults.standard.set(String(folder.dropFirst(home.count + 1)), forKey: savedFolderKey)
+        }
+        return whisper
     }
 
     /// Records until `stop()`, appending to the document.
