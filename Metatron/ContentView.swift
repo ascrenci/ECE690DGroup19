@@ -15,7 +15,8 @@ struct ContentView: View {
         VStack(spacing: 0) {
             controls
                 .padding()
-            if let message = transcriber.message ?? translatorError {
+            if let message = transcriber.message ?? translatorError
+                ?? (transcriber.isFinishing ? "Transcribing the last words…" : nil) {
                 Text(message)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -47,7 +48,7 @@ struct ContentView: View {
                     .buttonStyle(.borderedProminent)
                     .tint(action == .pause ? .red : .accentColor)
                     // A conversion still running would write the old document back after New document clears it.
-                    .disabled(!transcriber.isReady || (action == .newDocument && isNoting))
+                    .disabled(!transcriber.isReady || transcriber.isFinishing || (action == .newDocument && isNoting))
             }
             if session == .finished {
                 ShareLink(item: notes.markdown)
