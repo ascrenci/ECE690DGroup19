@@ -19,6 +19,16 @@ final class NotesTests: XCTestCase {
         }
     }
 
+    func testFlushedKeepsPendingSegmentsAfterTheLastConfirmedOne() {
+        let first = Segment(text: " x squared", start: 0, end: 2)
+        let tail = Segment(text: " plus y squared", start: 2, end: 4)
+        let blank = Segment(text: " ", start: 4, end: 5)
+        let stale = Segment(text: " x squared", start: 0, end: 2)
+        XCTAssertEqual(Segment.flushed(confirmed: [first], pending: [stale, tail, blank]), [first, tail])
+        XCTAssertEqual(Segment.flushed(confirmed: [], pending: [tail]), [tail])
+        XCTAssertEqual(Segment.flushed(confirmed: [first], pending: []), [first])
+    }
+
     func testLectureBecomesParagraphsWithInlineAndDisplayMath() async {
         var notes = NoteBuilder()
         await add(" Um, okay, so let's get started. [BLANK_AUDIO]", 0, 2, to: &notes)

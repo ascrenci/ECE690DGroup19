@@ -16,6 +16,7 @@ final class Transcriber: ObservableObject {
 
     private var whisper: WhisperKit?
     private var streamer: AudioStreamTranscriber?
+    private var pendingSegments: [NotesKit.Segment] = []
     private var recorder: AVAudioRecorder?
     private let clipURL = FileManager.default.temporaryDirectory.appendingPathComponent("clip.wav")
 
@@ -58,27 +59,38 @@ final class Transcriber: ObservableObject {
             let confirmed = state.confirmedSegments.map {
                 NotesKit.Segment(text: $0.text, start: $0.start, end: $0.end)
             }
-            let pending = state.unconfirmedSegments.map(\.text).joined()
+            let unconfirmed = state.unconfirmedSegments.map {
+                NotesKit.Segment(text: $0.text, start: $0.start, end: $0.end)
+            }
+            let pending = unconfirmed.map(\.text).joined()
             Task { @MainActor in
-                self?.confirmed = confirmed
-                self?.pending = pending
-                self?.transcript = confirmed.map(\.text).joined() + pending
-                self?.status = state.isRecording ? "Listening… \(state.currentText)" : "Stopped"
+                // An update queued before stop must not undo the final flush below.
+                guard let self, self.isStreaming else { return }
+                self.confirmed = confirmed
+                self.pendingSegments = unconfirmed
+                self.pending = pending
+                self.transcript = confirmed.map(\.text).joined() + pending
+                self.status = state.isRecording ? "Listening… \(state.currentText)" : "Stopped"
             }
         }
         self.streamer = streamer
         isStreaming = true
         transcript = ""
         confirmed = []
+        pendingSegments = []
         pending = ""
         do {
             // Returns only after stopStreamTranscription() ends the loop.
             try await streamer.startStreamTranscription()
+            status = "Stopped"
         } catch {
             status = "Streaming failed: \(error)"
         }
         self.streamer = nil
         isStreaming = false
+        confirmed = NotesKit.Segment.flushed(confirmed: confirmed, pending: pendingSegments)
+        pendingSegments = []
+        pending = ""
     }
 
     func recordAndTranscribe(seconds: Double = 5) async {
