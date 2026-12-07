@@ -21,6 +21,11 @@ final class ConverterTests: XCTestCase {
         XCTAssertEqual(result, "if $f ( x ) =x^3$")
     }
 
+    func testAcceptedOutputIsCleanedUp() async {
+        let result = await convert("the domain of f is all reals", "the $\\dom f$ is all reals")
+        XCTAssertEqual(result, "the $\\operatorname{dom} f$ is all reals")
+    }
+
     func testRejectedOutputFallsBackToTheClause() async {
         let result = await convert("we'll see why x", "we'll see $\\mathcal { Y }$ x")
         XCTAssertEqual(result, "we'll see why x")
