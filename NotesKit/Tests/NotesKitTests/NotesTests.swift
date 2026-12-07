@@ -50,6 +50,17 @@ final class NotesTests: XCTestCase {
         XCTAssertEqual(notes.paragraphs, ["hello there"])
     }
 
+    func testResumedRecordingStartsANewParagraph() async {
+        XCTAssertEqual(Segment.resumeOffset(after: []), 0)
+        let before = Segment(text: "hello there", start: 0, end: 3)
+        let offset = Segment.resumeOffset(after: [before])
+        XCTAssertEqual(offset, 3 + NoteBuilder.paragraphPause)
+        var notes = NoteBuilder()
+        await add(before.text, before.start, before.end, to: &notes)
+        await add("good morning", 0 + offset, 1 + offset, to: &notes)
+        XCTAssertEqual(notes.paragraphs, ["hello there", "good morning"])
+    }
+
     func testLayout() {
         XCTAssertEqual(NoteBuilder.layout("if $x$", end: ","), "if $x$,")
         XCTAssertEqual(NoteBuilder.layout("$a$ and $b$", end: "."), "$a$ and $b$.")
