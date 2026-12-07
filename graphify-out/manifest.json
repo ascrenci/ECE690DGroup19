@@ -1,8 +1,8 @@
 {
   ".github/workflows/build.yml": {
-    "mtime": 1796601544.9140923,
-    "seen": 1796603302.428764,
-    "ast_hash": "3b783961f0d843f83e807e13b0ebe3ed",
+    "mtime": 1796607087.966299,
+    "seen": 1796607130.091799,
+    "ast_hash": "379c3a13303019f65ce0991215bfcb8d",
     "semantic_hash": ""
   },
   ".github/workflows/test.yml": {
@@ -12,45 +12,15 @@
     "semantic_hash": ""
   },
   ".swiftlint.yml": {
-    "mtime": 1796587147.5966642,
-    "seen": 1796600789.1194913,
-    "ast_hash": "d5990e639144a763e948e167a83fbb35",
-    "semantic_hash": ""
-  },
-  "HelloWorld/ContentView.swift": {
-    "mtime": 1796587147.5966642,
-    "seen": 1796600789.1194913,
-    "ast_hash": "804deda9498dfb2a11286b19127c864f",
-    "semantic_hash": ""
-  },
-  "HelloWorld/HelloWorldApp.swift": {
-    "mtime": 1796586788.0804288,
-    "seen": 1796600789.1194913,
-    "ast_hash": "f600e6b9e90a8b9111e04614c78ee956",
-    "semantic_hash": ""
-  },
-  "HelloWorld/T5Translator.swift": {
-    "mtime": 1796586788.0804288,
-    "seen": 1796600789.1194913,
-    "ast_hash": "21a3088949ddfc2669caf810e9da6a25",
-    "semantic_hash": ""
-  },
-  "HelloWorld/Transcriber.swift": {
-    "mtime": 1796587147.5966642,
-    "seen": 1796600789.1194913,
-    "ast_hash": "8b92f3cb0cd747c47be408cce01ebe3d",
-    "semantic_hash": ""
-  },
-  "HelloWorldTests/HelloWorldTests.swift": {
-    "mtime": 1796586788.0804288,
-    "seen": 1796600789.1194913,
-    "ast_hash": "c52e8c39a00ac3ce683881f445ca0770",
+    "mtime": 1796607088.0155196,
+    "seen": 1796607130.091799,
+    "ast_hash": "4878b756326cd543e53aa70c14308242",
     "semantic_hash": ""
   },
   "model/convert_t5.py": {
-    "mtime": 1796601544.9676518,
-    "seen": 1796603302.428764,
-    "ast_hash": "4df7159607169baca4321a0fb1a1866e",
+    "mtime": 1796607088.0180993,
+    "seen": 1796607130.091799,
+    "ast_hash": "99ffa3d871ea42e41422f0cd01d8df55",
     "semantic_hash": ""
   },
   "model/latex_chars.py": {
@@ -102,27 +72,27 @@
     "semantic_hash": ""
   },
   "project.yml": {
-    "mtime": 1796587147.6104643,
-    "seen": 1796600789.1194913,
-    "ast_hash": "b9ab6257200cfe37689e37f3bd4b4db0",
+    "mtime": 1796607087.9585114,
+    "seen": 1796607130.091799,
+    "ast_hash": "7584dcc2ad94dd0809775adf766bd763",
     "semantic_hash": ""
   },
   "scripts/build-and-download.sh": {
-    "mtime": 1796586788.0942144,
-    "seen": 1796600789.1194913,
-    "ast_hash": "5d48bb0d121b04156135d13b84922aa4",
+    "mtime": 1796607088.0021968,
+    "seen": 1796607130.091799,
+    "ast_hash": "325129296822d6260b12852123643e5d",
     "semantic_hash": ""
   },
   "scripts/download-latest.sh": {
-    "mtime": 1796586788.0942144,
-    "seen": 1796600789.1194913,
-    "ast_hash": "a315c9c42547b95f884983242c96520c",
+    "mtime": 1796607088.0054402,
+    "seen": 1796607130.091799,
+    "ast_hash": "d6e7545c42d7cd6bc28150c91570ab8c",
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1796587147.5966642,
-    "seen": 1796600789.1194913,
-    "ast_hash": "acf81adcc38c440c78129a6e5bd33853",
+    "mtime": 1796607096.506886,
+    "seen": 1796607130.091799,
+    "ast_hash": "a1dfc39cb7e294b1f5177832c5d06eb6",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -444,9 +414,9 @@
     "semantic_hash": ""
   },
   "NotesKit/Sources/NotesKit/Notes.swift": {
-    "mtime": 1796587147.5966642,
-    "seen": 1796600789.1194913,
-    "ast_hash": "8c14e6b251dcfbdb78c213d24e30dc2b",
+    "mtime": 1796607051.6227746,
+    "seen": 1796607130.091799,
+    "ast_hash": "5cfb23775d77bac5154aca0c8bfa2345",
     "semantic_hash": ""
   },
   "NotesKit/Tests/NotesKitTests/ClausesTests.swift": {
@@ -474,9 +444,9 @@
     "semantic_hash": ""
   },
   "NotesKit/Tests/NotesKitTests/NotesTests.swift": {
-    "mtime": 1796587147.5966642,
-    "seen": 1796600789.1194913,
-    "ast_hash": "65df616436cd3f848406977260b7744b",
+    "mtime": 1796607051.6227746,
+    "seen": 1796607130.091799,
+    "ast_hash": "6b88aa7eac9338ca0cbc45b411119ebc",
     "semantic_hash": ""
   },
   "scripts/swift-coverage.sh": {
@@ -771,6 +741,54 @@
     "mtime": 1796603294.6313064,
     "seen": 1796603302.428764,
     "ast_hash": "6fc928091dcfd0829c24e5cedcb2f63b",
+    "semantic_hash": ""
+  },
+  "MetatronTests/VocabMappingTests.swift": {
+    "mtime": 1796607087.955691,
+    "seen": 1796607130.091799,
+    "ast_hash": "85826894d8e4cf6fbb52642d10df029b",
+    "semantic_hash": ""
+  },
+  "Metatron/Assets.xcassets/AppIcon.appiconset/Contents.json": {
+    "mtime": 1796607096.655197,
+    "seen": 1796607130.091799,
+    "ast_hash": "67425efba4ad62a4368a0fc76becea74",
+    "semantic_hash": ""
+  },
+  "Metatron/Assets.xcassets/Contents.json": {
+    "mtime": 1796607096.6491642,
+    "seen": 1796607130.091799,
+    "ast_hash": "9deb2ada1cc834bbebf8bbad9c8978a1",
+    "semantic_hash": ""
+  },
+  "Metatron/ContentView.swift": {
+    "mtime": 1796607087.9567127,
+    "seen": 1796607130.091799,
+    "ast_hash": "513dd4761d6a84daaf86c19d6ad6e043",
+    "semantic_hash": ""
+  },
+  "Metatron/MetatronApp.swift": {
+    "mtime": 1796607087.9551694,
+    "seen": 1796607130.091799,
+    "ast_hash": "f9a1fc25c10de1b1b78d01497b02ac30",
+    "semantic_hash": ""
+  },
+  "Metatron/T5Translator.swift": {
+    "mtime": 1796586788.0804288,
+    "seen": 1796607130.091799,
+    "ast_hash": "21a3088949ddfc2669caf810e9da6a25",
+    "semantic_hash": ""
+  },
+  "Metatron/Transcriber.swift": {
+    "mtime": 1796607066.0034206,
+    "seen": 1796607130.091799,
+    "ast_hash": "05abca131f135bea73bd99430d30b066",
+    "semantic_hash": ""
+  },
+  "Metatron/Assets.xcassets/AppIcon.appiconset/AppIcon.png": {
+    "mtime": 1796607096.6491642,
+    "seen": 1796607130.091799,
+    "ast_hash": "4b6b9ea96e11d0332b62338afa92ef73",
     "semantic_hash": ""
   }
 }
