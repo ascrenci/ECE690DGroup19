@@ -10,6 +10,7 @@ struct ContentView: View {
     @State private var notes = NoteBuilder()
     @State private var notedCount = 0
     @State private var isNoting = false
+    @State private var meter = LiveMetrics()
 
     var body: some View {
         VStack(spacing: 0) {
@@ -26,7 +27,19 @@ struct ContentView: View {
             TabView {
                 Tab("Live", systemImage: "waveform") { live }
                 Tab("Document", systemImage: "doc.text") { document }
+                Tab("Metrics", systemImage: "gauge") { MetricsTab(live: meter) }
             }
+        }
+        .task {
+            while !Task.isCancelled {
+                meter.metrics.sample(time: ProcessInfo.processInfo.systemUptime, cpuSeconds: DeviceProbe.cpuSeconds(),
+                               memoryMB: DeviceProbe.memoryMB(),
+                               thermal: ProcessInfo.processInfo.thermalState.rawValue, battery: DeviceProbe.battery())
+                try? await Task.sleep(for: .seconds(1))
+            }
+        }
+        .onChange(of: transcriber.whisperSpeed) {
+            meter.metrics.whisperSpeed = transcriber.whisperSpeed
         }
         .task {
             await transcriber.loadModel()
@@ -110,6 +123,7 @@ struct ContentView: View {
             transcriber.clear()
             notes = NoteBuilder()
             notedCount = 0
+            meter.metrics = Metrics(modelMB: DeviceProbe.modelMB)
         }
     }
 
@@ -124,6 +138,8 @@ struct ContentView: View {
             var updated = notes
             await updated.add(segment) { text in
                 guard let translator else { return text }
+                let start = ContinuousClock.now
+                defer { meter.metrics.addLatency(ms: (ContinuousClock.now - start).seconds * 1000) }
                 return try await translator.translate(text)
             }
             notes = updated
