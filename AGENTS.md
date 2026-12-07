@@ -6,14 +6,14 @@ For everyone who changes this repo: teammates and AI agents alike. `CLAUDE.md` i
 
 iOS app that turns spoken math from lectures into LaTeX, live and fully on-device. Whisper (WhisperKit) transcribes; a fine-tuned T5 (Core ML) converts the transcript to LaTeX.
 
-- `HelloWorld/` – Swift app (`Transcriber`, `T5Translator`, `ContentView`)
+- `Metatron/` – Swift app (`Transcriber`, `T5Translator`, `ContentView`)
 - `NotesKit/` – plain Swift package the app uses to turn transcript segments into notes (clause splitting, math detection, T5 output guard)
 - `model/` – Python: data prep, training, Core ML conversion, and `latex_chars.py` (the LaTeX ↔ T5-safe character mapping; T5 cannot emit `\ ^ { } ~ < ` `)
 - `pruning/` – pruning study on the trained T5 (channel, NAS, vocabulary); `python pruning/run.py <method>`, `python pruning/report.py`
 - `data/` – tracked results: `data/metrics/*.json` per model, `data/comparison.{md,csv}` (not the training data, which is `model/data/`)
 - `scripts/` – bash only (`build-and-download.sh`, `download-latest.sh`, `swift-coverage.sh`); no Windows duplicates
 - `.github/workflows/build.yml` – converts the model on macOS and builds the unsigned IPA
-- Generated and never committed: `HelloWorld/Models/`, `model/data/`, `model/checkpoints/`, `model/coreml/`, `dist/`
+- Generated and never committed: `Metatron/Models/`, `model/data/`, `model/checkpoints/`, `model/coreml/`, `dist/`
 
 ## 0. Pull first
 
@@ -44,7 +44,7 @@ Do not make a design decision on your own. If a choice is open (new dependency, 
 - All code ships with unit tests. No exceptions for "small" or "script" code.
 - Coverage must be **100%** (lines and branches). No `# pragma: no cover` / coverage excludes without asking first.
 - Python (live): `pip install -r model/requirements-test.txt`, then run `pytest` from the repo root. Tests are in `model/tests/`; `pytest.ini` enforces 100% line + branch coverage. `conftest.py` fakes torch/transformers/datasets/coremltools, so tests are offline and instant: add fakes there, never download weights or datasets.
-- Swift (live): app logic goes in `NotesKit/`, which tests on Linux or macOS: `scripts/swift-coverage.sh` runs `swift test` and enforces 100% line and region coverage (Swift reports no branch coverage). `HelloWorld/` keeps only UI, WhisperKit, microphone and Core ML glue; `HelloWorldTests/` has no CI job (the runner has no iOS simulator matching the app's deployment target).
+- Swift (live): app logic goes in `NotesKit/`, which tests on Linux or macOS: `scripts/swift-coverage.sh` runs `swift test` and enforces 100% line and region coverage (Swift reports no branch coverage). `Metatron/` keeps only UI, WhisperKit, microphone and Core ML glue; `MetatronTests/` has no CI job (the runner has no iOS simulator matching the app's deployment target).
 - Pruning (live): `pruning/` has its own suite with real CPU torch and a tiny random T5 (no downloads). Install CPU torch plus `pruning/requirements-test.txt`, then `cd pruning && pytest`; same 100% gate. It is separate because `model/tests` fakes torch globally.
 - CI (`.github/workflows/test.yml`) runs the `model/`, `pruning/` and `NotesKit/` suites on every push and PR.
 - Bug fix = a failing test first, then the fix.

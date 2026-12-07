@@ -12,7 +12,7 @@ struct ContentView: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            Text("Whisper Test")
+            Text("Metatron")
                 .font(.largeTitle)
 
             Text(transcriber.status)

@@ -11,6 +11,14 @@ public struct Segment: Equatable, Sendable {
         self.start = start
         self.end = end
     }
+
+    /// The segments to keep once streaming stops. Whisper holds back its newest segments until more speech
+    /// confirms them; after the last word nothing will, so they are final too. Skips blank ones and any that
+    /// overlap what is already confirmed.
+    public static func flushed(confirmed: [Segment], pending: [Segment]) -> [Segment] {
+        let after = confirmed.last?.end ?? -.infinity
+        return confirmed + pending.filter { $0.end > after && !$0.text.allSatisfy(\.isWhitespace) }
+    }
 }
 
 /// Builds Markdown notes with `$math$` from segments as Whisper confirms them, converting each segment once.

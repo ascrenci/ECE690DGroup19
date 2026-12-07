@@ -260,7 +260,7 @@ def load(path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", default="google/flan-t5-small")
-    ap.add_argument("--out", type=Path, default=Path("HelloWorld/Models"))
+    ap.add_argument("--out", type=Path, default=Path("Metatron/Models"))
     ap.add_argument("--enc-len", type=int, default=128, help="max encoder tokens (padded)")
     ap.add_argument("--dec-len", type=int, default=128, help="max decoder tokens (padded)")
     ap.add_argument("--no-validate", action="store_true")

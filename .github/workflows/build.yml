@@ -27,7 +27,7 @@ jobs:
         id: t5-cache
         uses: actions/cache@v4
         with:
-          path: HelloWorld/Models
+          path: Metatron/Models
           key: t5-coreml-${{ env.T5_RELEASE }}-${{ env.T5_QUANT }}-${{ hashFiles('model/convert_t5.py', 'model/latex_chars.py', 'model/requirements.txt', 'quant/configs.py', 'quant/fakequant.py') }}
 
       - name: Convert T5 to Core ML
@@ -39,7 +39,7 @@ jobs:
           # Fine-tuned checkpoint is a release asset (too big for git); bump T5_RELEASE to use a new one.
           gh release download "$T5_RELEASE" --pattern "*.zip" --dir model/checkpoint-zip
           unzip -q model/checkpoint-zip/*.zip -d model/checkpoint
-          python model/convert_t5.py --model model/checkpoint --out HelloWorld/Models --quant "$T5_QUANT"
+          python model/convert_t5.py --model model/checkpoint --out Metatron/Models --quant "$T5_QUANT"
 
       - name: Install XcodeGen
         run: brew install xcodegen
@@ -50,7 +50,7 @@ jobs:
       - name: Show generated files
         run: |
           ls -la
-          find HelloWorld.xcodeproj -maxdepth 2 -type f
+          find Metatron.xcodeproj -maxdepth 2 -type f
 
       - name: Show Xcode version
         run: xcodebuild -version
@@ -68,8 +68,8 @@ jobs:
       - name: Build .ipa File
         run: |
           xcodebuild \
-            -project HelloWorld.xcodeproj \
-            -scheme HelloWorld \
+            -project Metatron.xcodeproj \
+            -scheme Metatron \
             -sdk iphoneos \
             -configuration Debug \
             -derivedDataPath build \
@@ -79,18 +79,18 @@ jobs:
 #      - name: Upload app
 #        uses: actions/upload-artifact@v4
 #        with:
-#          name: HelloWorld-app
-#          path: build/Build/Products/Debug-iphoneos/HelloWorld.app
+#          name: Metatron-app
+#          path: build/Build/Products/Debug-iphoneos/Metatron.app
         
       - name: Package unsigned IPA
         run: |
           mkdir -p Payload
-          cp -R build/Build/Products/Debug-iphoneos/HelloWorld.app Payload/
-          zip -r HelloWorld.ipa Payload
+          cp -R build/Build/Products/Debug-iphoneos/Metatron.app Payload/
+          zip -r Metatron.ipa Payload
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: HelloWorld-ipa
-          path: HelloWorld.ipa
+          name: Metatron-ipa
+          path: Metatron.ipa
 
