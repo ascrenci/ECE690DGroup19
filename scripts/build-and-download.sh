@@ -2,7 +2,7 @@
 set -euo pipefail
 
 WORKFLOW="build.yml"
-ARTIFACT="HelloWorld-ipa"
+ARTIFACT="Metatron-ipa"
 OUTPUT_DIR="./dist"
 
 echo "==> Starting GitHub Actions workflow..."

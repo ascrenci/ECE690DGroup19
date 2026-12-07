@@ -1,5 +1,5 @@
 import XCTest
-@testable import HelloWorld
+@testable import Metatron
 
 final class VocabMappingTests: XCTestCase {
     private let kept = [0, 1, 2, 7, 42]

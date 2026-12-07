@@ -3,7 +3,7 @@
 set -euo pipefail
 
 WORKFLOW="build.yml"
-ARTIFACT="HelloWorld-ipa"
+ARTIFACT="Metatron-ipa"
 OUTPUT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/dist"
 
 if ! command -v gh >/dev/null 2>&1; then
