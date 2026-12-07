@@ -1,0 +1,26 @@
+{
+  "id": "R1-fp32-coreml1000",
+  "checkpoint": "R1",
+  "config": "fp32",
+  "quant": null,
+  "calibrated": false,
+  "mode": "coreml1000",
+  "eval": {
+    "exact_match": 0.43,
+    "char_similarity": 0.9429626431073901,
+    "loss": null,
+    "rows": 1000
+  },
+  "latency_ms": {
+    "cpu": 1535.712348355356
+  },
+  "latency_note": "desktop macOS runner CPU (Core ML CPU_ONLY), not iPhone; first sentence skipped",
+  "ms_per_decode_step": 55.90503157107576,
+  "bits": {
+    "body_bpw": null,
+    "total_bytes": null,
+    "mlpackage_bytes": 217881948,
+    "by_group": null
+  },
+  "calibration": null
+}

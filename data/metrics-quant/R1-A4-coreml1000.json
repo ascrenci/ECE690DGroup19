@@ -1,0 +1,50 @@
+{
+  "id": "R1-A4-coreml1000",
+  "checkpoint": "R1",
+  "config": "A4",
+  "quant": {
+    "body": null,
+    "embed": {
+      "kind": "linear",
+      "bits": 8,
+      "granularity": "per_channel"
+    },
+    "lm_head": {
+      "kind": "linear",
+      "bits": 8,
+      "granularity": "per_channel"
+    },
+    "attn": {
+      "kind": "linear",
+      "bits": 4,
+      "granularity": "per_block",
+      "block_size": 32
+    },
+    "ffn": {
+      "kind": "linear",
+      "bits": 4,
+      "granularity": "per_block",
+      "block_size": 32
+    }
+  },
+  "calibrated": false,
+  "mode": "coreml1000",
+  "eval": {
+    "exact_match": 0.434,
+    "char_similarity": 0.9428212473050683,
+    "loss": null,
+    "rows": 1000
+  },
+  "latency_ms": {
+    "cpu": 1425.9384230500477
+  },
+  "latency_note": "desktop macOS runner CPU (Core ML CPU_ONLY), not iPhone; first sentence skipped",
+  "ms_per_decode_step": 51.98275643789594,
+  "bits": {
+    "body_bpw": null,
+    "total_bytes": null,
+    "mlpackage_bytes": 47261360,
+    "by_group": null
+  },
+  "calibration": null
+}
